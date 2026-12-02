@@ -1,0 +1,504 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Extracción y limpieza de Roma · código y resultados</title><style>
+:root{color-scheme:light;--tinta:#1f2937;--verde:#24645d;--borde:#d7dee3}
+*{box-sizing:border-box}body{margin:0;color:var(--tinta);background:#f3f5f6;font:16px/1.65 "Segoe UI",Arial,sans-serif}
+main{max-width:1280px;margin:28px auto;background:white;padding:40px 52px;border-top:6px solid var(--verde)}
+h1{font-size:2.25rem;line-height:1.2;margin:10px 0 18px}h2{margin:38px 0 14px;font-size:1.45rem;color:#20564f}
+h3{margin-top:28px;font-size:1.1rem}p{max-width:105ch}a{color:#165c84}header p{margin:5px 0}
+.subtitulo{color:#53626b}.nota{border-left:4px solid #24645d;background:#eff6f3;padding:14px 20px;margin:22px 0}
+.aviso{border-left-color:#986621;background:#fcf7ec}table{border-collapse:collapse;width:100%;font-size:14px;margin:18px 0}
+td,th{padding:10px 12px;border:1px solid var(--borde);text-align:left;vertical-align:top}th{background:#eff3f5}
+tr:nth-child(even) td{background:#fafbfc}code{font:13px Consolas,monospace;background:#f2f4f5;padding:2px 4px;overflow-wrap:anywhere}
+pre{white-space:pre;overflow:auto;background:#f6f8f9;border:1px solid var(--borde);padding:20px;font:13px/1.6 Consolas,monospace}
+pre code{padding:0;background:none;overflow-wrap:normal}.diagrama{overflow:auto;border:1px solid var(--borde);padding:10px}
+.diagrama svg{display:block;width:100%;min-width:1030px;height:auto}.grafica svg{width:100%;max-width:1000px;height:auto}
+details{border:1px solid var(--borde);padding:12px 18px;margin:18px 0}summary{cursor:pointer;font-weight:600}
+.small{font-size:13px;color:#53626b}nav{margin:20px 0;display:flex;gap:22px;flex-wrap:wrap}
+ul,ol{padding-left:25px}li{margin:6px 0}.scroll{overflow:auto}
+@media(max-width:700px){main{padding:24px 18px;margin:0}h1{font-size:1.8rem}td,th{padding:7px}}
+@media print{body{background:white}main{margin:0;padding:10px;max-width:none;border:0}
+.diagrama{overflow:visible;break-inside:avoid}.diagrama svg{min-width:0}details{break-before:page}
+pre{white-space:pre-wrap;font-size:10px}nav{display:none}h2{break-after:avoid}tr{break-inside:avoid}}
+</style></head><body><main>
+<header><p class="subtitulo">UTPL · Interoperabilidad de Datos · Entregable 2 corregido</p>
+<h1>Extracción y limpieza de datos de Roma</h1><p>Jean Iñiguez y Erick Toledo</p>
+<p class="small">Captura de referencia: 17 de noviembre de 2026 · Revisión: 26 de noviembre de 2026</p></header>
+<nav><a href="03_Modelo_Datos_Roma.html">Modelo con atributos</a><a href="extraer.py">Script extraer.py</a><a href="#resumen">Resumen final</a></nav>
+<p>El objetivo es obtener lugares turísticos y condiciones meteorológicas de Roma para relacionarlos después en un grafo.
+El código ejecutable se concentra en <code>extraer.py</code>. Este HTML explica sus funciones y presenta los resultados de la captura incluida.</p>
+<h2>1. Fuentes y cobertura</h2>
+<table><thead><tr><th>Fuente</th><th>Datos</th><th>Alcance</th></tr></thead><tbody><tr><td>OpenStreetMap / Overpass</td><td>Identificadores, nombres, coordenadas, categorías, horarios, accesibilidad y etiquetas.</td><td>Municipio de Roma: wikidata=Q220, admin_level=8; nodos, vías y relaciones.</td></tr><tr><td>Open-Meteo Forecast</td><td>Temperatura, precipitación, lluvia, código WMO, viento, ráfagas y probabilidad de precipitación.</td><td>72 puntos de consulta; condiciones actuales modeladas y 8 días horarios.</td></tr><tr><td>Open-Meteo Historical Weather</td><td>Temperaturas máxima/mínima, precipitación total y máximos diarios de viento/ráfagas.</td><td>Referencia del Coliseo; 1 a 31 de octubre de 2026.</td></tr></tbody></table>
+<p>La captura comenzó a las <strong>23:59:23 UTC del 17 de noviembre</strong> (18:59:23 de Ecuador).
+El punto de Plaza de San Pedro es una referencia meteorológica del Vaticano; no se suma como lugar del municipio de Roma.
+Los datos de Open-Meteo provienen de modelos; no se presentan como mediciones de estaciones físicas en cada lugar.</p>
+<h2>2. Cómo ejecutar el trabajo</h2>
+<p>Requiere Python 3.11 o 3.12. Desde la carpeta descomprimida:</p>
+<pre>python -m pip install -r requirements.txt
+python extraer.py</pre>
+<p>El segundo comando realiza consultas nuevas y actualiza los archivos de <code>datos/</code> únicamente después de procesar y validar las fuentes.
+Para conservar la captura entregada y escribir una extracción nueva en otra carpeta:</p>
+<pre>python extraer.py --salida datos_nuevos</pre>
+<p>Para reproducir exactamente la captura incluida, sin conexión:</p>
+<pre>python extraer.py --reprocesar</pre>
+<p><code>--captura</code> permite elegir otra captura ZIP y <code>--salida</code> cambia la carpeta de destino.
+No se necesita una clave API para las fuentes públicas utilizadas. El mes histórico se calcula como el mes calendario anterior
+a la fecha de consulta en Roma.</p>
+<div class="nota aviso"><strong>Dos resultados distintos:</strong> reprocesar las respuestas guardadas reproduce los CSV de esta entrega.
+Una consulta nueva mantiene los campos y el procedimiento, pero puede cambiar lugares, cantidades, fechas y valores meteorológicos.
+El pronóstico anterior no puede recuperarse exactamente pidiendo el clima actual otra vez.</div>
+<h2>3. Funciones utilizadas y sus resultados</h2>
+<table><thead><tr><th>Función</th><th>Qué hace</th><th>Resultado de la captura</th></tr></thead><tbody><tr><td>consulta_overpass</td><td>Selecciona nodos, vías y relaciones en el municipio de Roma.</td><td>Consulta de cinco grupos de etiquetas.</td></tr><tr><td>descargar / obtener_fuentes</td><td>Consulta Overpass y las dos API de Open-Meteo; guarda respuestas y metadatos.</td><td>10 respuestas en la captura incluida: 1 OSM, 8 lotes de pronóstico y 1 histórico.</td></tr><tr><td>texto / categoria / limpiar_lugares</td><td>Normaliza espacios, conserva etiquetas, valida coordenadas y elimina claves duplicadas.</td><td>12.640 lugares; sin rechazo de coordenadas ni duplicados de clave en esta captura.</td></tr><tr><td>distancia_m / agrupar_puntos</td><td>Calcula distancias y agrupa por coordenadas a 0,05°.</td><td>70 puntos agrupados y 2 referencias.</td></tr><tr><td>comprobar_seccion / tiempos / normalizar_clima</td><td>Comprueba variables y unidades, convierte Unix a UTC/Europe-Rome y genera tablas.</td><td>72 registros actuales, 13.824 horarios y 31 diarios.</td></tr><tr><td>validar_clima / procesar</td><td>Comprueba claves, rangos, series completas y correspondencia entre puntos.</td><td>8 días × 24 horas × 72 puntos; unión de 12.640 filas.</td></tr><tr><td>leer_captura / guardar / main</td><td>Permite reprocesar sin Internet, exporta CSV, captura y resumen.</td><td>Mismos seis CSV que el paquete original, verificados byte por byte.</td></tr></tbody></table>
+<h3>Consulta de lugares</h3>
+<pre><code>area[&quot;name&quot;=&quot;Roma&quot;][&quot;wikidata&quot;=&quot;Q220&quot;][&quot;boundary&quot;=&quot;administrative&quot;][&quot;admin_level&quot;=&quot;8&quot;]-&gt;.roma;
+nwr(area.roma)[&quot;tourism&quot;~&quot;^(museum|gallery|hotel|hostel|guest_house|attraction|artwork)$&quot;];
+// El script añade amenity, historic, leisure=park y place=square.
+// out center tags; permite recuperar puntos representativos de vías y relaciones.</code></pre>
+<h3>Limpieza de atributos</h3>
+<pre><code>fila[&quot;wheelchair_access&quot;] = {
+    &quot;yes&quot;: &quot;yes&quot;, &quot;no&quot;: &quot;no&quot;, &quot;limited&quot;: &quot;limited&quot;, &quot;designated&quot;: &quot;designated&quot;
+}.get(fila[&quot;wheelchair&quot;])
+fila[&quot;outdoor_seating_explicit&quot;] = {
+    &quot;yes&quot;: True, &quot;no&quot;: False
+}.get(fila[&quot;outdoor_seating&quot;])</code></pre>
+<p>Un valor no registrado queda vacío. Por ejemplo, no se concluye que un lugar es inaccesible porque no tenga etiqueta.
+Los horarios se conservan en la sintaxis de OpenStreetMap y no se interpreta automáticamente si el lugar está abierto.
+La categoría resume el lugar; <code>tags_json</code> conserva sus demás etiquetas.</p>
+<h3>Integración entre las fuentes</h3>
+<pre><code>integrados = lugares.merge(
+    actual, on=&quot;point_id&quot;, suffixes=(&quot;&quot;, &quot;_weather&quot;), validate=&quot;many_to_one&quot;
+)</code></pre>
+<p>El identificador <code>point_id</code> enlaza los lugares con su punto de consulta, sin exigir que las coordenadas de ambas API coincidan.
+El tamaño de la malla de consulta no representa la resolución del modelo meteorológico.</p>
+<details><summary>Ver el código completo de extraer.py</summary><pre><code>&quot;&quot;&quot;Extrae y limpia lugares y clima de Roma. Uso: python extraer.py --help.&quot;&quot;&quot;
+import argparse
+import hashlib
+import json
+import math
+import re
+import tempfile
+import time
+import zipfile
+from datetime import datetime, timedelta, timezone
+from pathlib import Path
+
+import numpy as np
+import pandas as pd
+import requests
+from requests.adapters import HTTPAdapter
+from urllib3.util.retry import Retry
+
+CARPETA = Path(__file__).resolve().parent
+ACTUAL = [&quot;temperature_2m&quot;, &quot;precipitation&quot;, &quot;rain&quot;, &quot;weather_code&quot;,
+          &quot;wind_speed_10m&quot;, &quot;wind_gusts_10m&quot;]
+HORARIO = ACTUAL + [&quot;precipitation_probability&quot;]
+DIARIO = [&quot;temperature_2m_max&quot;, &quot;temperature_2m_min&quot;, &quot;precipitation_sum&quot;,
+          &quot;wind_speed_10m_max&quot;, &quot;wind_gusts_10m_max&quot;]
+UNIDADES = {&quot;temperature_2m&quot;: &quot;°C&quot;, &quot;precipitation&quot;: &quot;mm&quot;, &quot;rain&quot;: &quot;mm&quot;,
+            &quot;weather_code&quot;: &quot;wmo code&quot;, &quot;wind_speed_10m&quot;: &quot;km/h&quot;,
+            &quot;wind_gusts_10m&quot;: &quot;km/h&quot;, &quot;precipitation_probability&quot;: &quot;%&quot;,
+            &quot;temperature_2m_max&quot;: &quot;°C&quot;, &quot;temperature_2m_min&quot;: &quot;°C&quot;,
+            &quot;precipitation_sum&quot;: &quot;mm&quot;, &quot;wind_speed_10m_max&quot;: &quot;km/h&quot;,
+            &quot;wind_gusts_10m_max&quot;: &quot;km/h&quot;}
+SERVIDORES_OSM = [&quot;https://overpass-api.de/api/interpreter&quot;,
+                 &quot;https://overpass.private.coffee/api/interpreter&quot;,
+                 &quot;https://ovp.dresel.systems/api/interpreter&quot;]
+URL_PRONOSTICO = &quot;https://api.open-meteo.com/v1/forecast&quot;
+URL_HISTORICO = &quot;https://archive-api.open-meteo.com/v1/archive&quot;
+MALLA, DIAS, LOTE = 0.05, 8, 10
+REFERENCIAS = [
+    {&quot;point_id&quot;: &quot;coliseo&quot;, &quot;label&quot;: &quot;Coliseo (referencia centro)&quot;,
+     &quot;requested_lat&quot;: 41.8902, &quot;requested_lon&quot;: 12.4922, &quot;kind&quot;: &quot;reference&quot;},
+    {&quot;point_id&quot;: &quot;vaticano&quot;, &quot;label&quot;: &quot;Plaza de San Pedro (referencia Vaticano)&quot;,
+     &quot;requested_lat&quot;: 41.9022, &quot;requested_lon&quot;: 12.4573, &quot;kind&quot;: &quot;reference&quot;},
+]
+
+
+# 1. Consultar las dos fuentes.
+def consulta_overpass():
+    &quot;&quot;&quot;Q220 y admin_level=8 seleccionan el municipio de Roma, Italia.&quot;&quot;&quot;
+    filtros = [
+        &#x27;[&quot;tourism&quot;~&quot;^(museum|gallery|hotel|hostel|guest_house|attraction|artwork)$&quot;]&#x27;,
+        &#x27;[&quot;amenity&quot;~&quot;^(restaurant|bar|cafe|pub|arts_centre|theatre|place_of_worship)$&quot;]&#x27;,
+        &#x27;[&quot;historic&quot;~&quot;^(archaeological_site|ruins|monument|memorial|castle)$&quot;]&#x27;,
+        &#x27;[&quot;leisure&quot;=&quot;park&quot;]&#x27;, &#x27;[&quot;place&quot;=&quot;square&quot;]&#x27;,
+    ]
+    seleccion = &quot;\n&quot;.join(f&quot;  nwr(area.roma){f};&quot; for f in filtros)
+    return (&#x27;[out:json][timeout:180];\n&#x27;
+            &#x27;area[&quot;name&quot;=&quot;Roma&quot;][&quot;wikidata&quot;=&quot;Q220&quot;][&quot;boundary&quot;=&quot;administrative&quot;]&#x27;
+            &#x27;[&quot;admin_level&quot;=&quot;8&quot;]-&gt;.roma;\n(\n&#x27; + seleccion + &#x27;\n);\nout center tags;\n&#x27;)
+
+
+def descargar(sesion, url, parametros, nombre):
+    &quot;&quot;&quot;Conserva la respuesta original, su fecha, URL, parámetros y SHA-256.&quot;&quot;&quot;
+    respuesta = sesion.get(url, params=parametros, timeout=(15, 210))
+    respuesta.raise_for_status()
+    contenido = respuesta.content
+    datos = json.loads(contenido)
+    ubicaciones = datos if isinstance(datos, list) else [datos]
+    for ubicacion in ubicaciones:
+        if not isinstance(ubicacion, dict):
+            raise ValueError(f&quot;Respuesta inesperada en {nombre}.&quot;)
+        if ubicacion.get(&quot;error&quot;) or ubicacion.get(&quot;remark&quot;):
+            raise ValueError(f&quot;Respuesta incompleta: {ubicacion.get(&#x27;reason&#x27;, ubicacion.get(&#x27;remark&#x27;))}&quot;)
+    meta = {&quot;file&quot;: nombre, &quot;retrieved_at_utc&quot;: datetime.now(timezone.utc).isoformat(timespec=&quot;seconds&quot;),
+            &quot;url&quot;: respuesta.url, &quot;params&quot;: parametros, &quot;http_status&quot;: respuesta.status_code,
+            &quot;sha256&quot;: hashlib.sha256(contenido).hexdigest(), &quot;bytes&quot;: len(contenido)}
+    return {&quot;meta&quot;: meta, &quot;contenido&quot;: contenido.decode(&quot;utf-8&quot;)}
+
+
+def obtener_fuentes():
+    &quot;&quot;&quot;Lugares -&gt; puntos agrupados -&gt; clima actual/horario -&gt; histórico.&quot;&quot;&quot;
+    ahora = pd.Timestamp.now(tz=&quot;UTC&quot;)
+    respuestas = {}
+    consulta = consulta_overpass()
+    with requests.Session() as sesion:
+        sesion.headers.update({&quot;User-Agent&quot;: &quot;TurismoClimaRoma-UTPL/2.0&quot;, &quot;Accept&quot;: &quot;application/json&quot;})
+        reintento = Retry(total=2, backoff_factor=2, status_forcelist=[429, 500, 502, 503, 504],
+                          allowed_methods=[&quot;GET&quot;], respect_retry_after_header=True)
+        sesion.mount(&quot;https://&quot;, HTTPAdapter(max_retries=reintento))
+        errores = []
+        for servidor in SERVIDORES_OSM:
+            try:
+                print(&quot;Consultando lugares:&quot;, servidor, flush=True)
+                fuente = descargar(sesion, servidor, {&quot;data&quot;: consulta}, &quot;overpass.json&quot;)
+                if not json.loads(fuente[&quot;contenido&quot;]).get(&quot;elements&quot;):
+                    raise ValueError(&quot;Overpass no devolvió lugares.&quot;)
+                respuestas[&quot;overpass.json&quot;] = fuente
+                break
+            except (requests.RequestException, ValueError) as error:
+                errores.append(str(error))
+        else:
+            raise RuntimeError(&quot;No se pudo consultar Overpass. &quot; + &quot; | &quot;.join(errores))
+        lugares, _ = limpiar_lugares(json.loads(fuente[&quot;contenido&quot;]), fuente[&quot;meta&quot;][&quot;retrieved_at_utc&quot;])
+        _, puntos = agrupar_puntos(lugares, MALLA)
+        registros = puntos.to_dict(&quot;records&quot;)
+        lotes = []
+        for inicio in range(0, len(registros), LOTE):
+            grupo = registros[inicio:inicio + LOTE]
+            nombre = f&quot;forecast_{inicio // LOTE:03d}.json&quot;
+            parametros = {&quot;latitude&quot;: &quot;,&quot;.join(str(p[&quot;requested_lat&quot;]) for p in grupo),
+                          &quot;longitude&quot;: &quot;,&quot;.join(str(p[&quot;requested_lon&quot;]) for p in grupo),
+                          &quot;current&quot;: &quot;,&quot;.join(ACTUAL), &quot;hourly&quot;: &quot;,&quot;.join(HORARIO),
+                          &quot;forecast_days&quot;: DIAS, &quot;timezone&quot;: &quot;GMT&quot;, &quot;timeformat&quot;: &quot;unixtime&quot;,
+                          &quot;wind_speed_unit&quot;: &quot;kmh&quot;, &quot;temperature_unit&quot;: &quot;celsius&quot;,
+                          &quot;precipitation_unit&quot;: &quot;mm&quot;}
+            print(f&quot;Consultando clima: puntos {inicio + 1} a {inicio + len(grupo)}&quot;, flush=True)
+            respuestas[nombre] = descargar(sesion, URL_PRONOSTICO, parametros, nombre)
+            lotes.append({&quot;file&quot;: nombre, &quot;point_ids&quot;: [p[&quot;point_id&quot;] for p in grupo]})
+            time.sleep(1)
+        ultimo = ahora.tz_convert(&quot;Europe/Rome&quot;).date().replace(day=1) - timedelta(days=1)
+        primero = ultimo.replace(day=1)
+        parametros = {&quot;latitude&quot;: 41.8902, &quot;longitude&quot;: 12.4922,
+                      &quot;start_date&quot;: primero.isoformat(), &quot;end_date&quot;: ultimo.isoformat(),
+                      &quot;daily&quot;: &quot;,&quot;.join(DIARIO), &quot;timezone&quot;: &quot;Europe/Rome&quot;,
+                      &quot;wind_speed_unit&quot;: &quot;kmh&quot;, &quot;temperature_unit&quot;: &quot;celsius&quot;, &quot;precipitation_unit&quot;: &quot;mm&quot;}
+        print(&quot;Consultando histórico:&quot;, primero, &quot;a&quot;, ultimo, flush=True)
+        respuestas[&quot;archive.json&quot;] = descargar(sesion, URL_HISTORICO, parametros, &quot;archive.json&quot;)
+    contexto = {&quot;reference_now_utc&quot;: ahora.isoformat(), &quot;forecasts&quot;: lotes,
+                &quot;history_start&quot;: primero.isoformat(), &quot;history_end&quot;: ultimo.isoformat(),
+                &quot;config&quot;: {&quot;grid_degrees&quot;: MALLA, &quot;forecast_days&quot;: DIAS, &quot;timezone&quot;: &quot;Europe/Rome&quot;},
+                &quot;consulta_overpass&quot;: consulta}
+    return {&quot;contexto&quot;: contexto, &quot;respuestas&quot;: respuestas}
+
+
+# 2. Limpiar lugares sin completar información que la fuente no registra.
+def texto(valor):
+    if valor is None:
+        return None
+    return re.sub(r&quot;\s+&quot;, &quot; &quot;, str(valor)).strip() or None
+
+
+def distancia_m(lat1, lon1, lat2, lon2):
+    &quot;&quot;&quot;Haversine: distancia aproximada en metros entre coordenadas WGS84.&quot;&quot;&quot;
+    a1, a2 = np.radians(lat1), np.radians(lat2)
+    dlat, dlon = a2 - a1, np.radians(lon2) - np.radians(lon1)
+    a = np.sin(dlat / 2) ** 2 + np.cos(a1) * np.cos(a2) * np.sin(dlon / 2) ** 2
+    return 6371008.8 * 2 * np.arcsin(np.sqrt(np.clip(a, 0, 1)))
+
+
+def categoria(etiquetas):
+    categorias = {&quot;museum&quot;: &quot;museo&quot;, &quot;gallery&quot;: &quot;galeria&quot;, &quot;hotel&quot;: &quot;hotel&quot;, &quot;hostel&quot;: &quot;hostal&quot;,
+                  &quot;guest_house&quot;: &quot;casa_huespedes&quot;, &quot;attraction&quot;: &quot;atractivo&quot;, &quot;artwork&quot;: &quot;obra_arte&quot;,
+                  &quot;restaurant&quot;: &quot;restaurante&quot;, &quot;bar&quot;: &quot;bar&quot;, &quot;cafe&quot;: &quot;cafeteria&quot;, &quot;pub&quot;: &quot;pub&quot;,
+                  &quot;arts_centre&quot;: &quot;centro_cultural&quot;, &quot;theatre&quot;: &quot;teatro&quot;}
+    turismo, servicio = etiquetas.get(&quot;tourism&quot;), etiquetas.get(&quot;amenity&quot;)
+    if turismo in categorias:
+        return categorias[turismo]
+    if servicio == &quot;place_of_worship&quot;:
+        return &quot;iglesia&quot; if etiquetas.get(&quot;building&quot;) in {&quot;church&quot;, &quot;cathedral&quot;, &quot;chapel&quot;} else &quot;lugar_culto&quot;
+    if servicio in categorias:
+        return categorias[servicio]
+    if etiquetas.get(&quot;leisure&quot;) == &quot;park&quot;:
+        return &quot;parque&quot;
+    if etiquetas.get(&quot;place&quot;) == &quot;square&quot;:
+        return &quot;plaza&quot;
+    return {&quot;archaeological_site&quot;: &quot;sitio_arqueologico&quot;, &quot;ruins&quot;: &quot;ruinas&quot;, &quot;monument&quot;: &quot;monumento&quot;,
+            &quot;memorial&quot;: &quot;memorial&quot;, &quot;castle&quot;: &quot;castillo&quot;}.get(etiquetas.get(&quot;historic&quot;), &quot;otro&quot;)
+
+
+def limpiar_lugares(datos, fecha):
+    filas, rechazados = [], []
+    for elemento in datos[&quot;elements&quot;]:
+        etiquetas = elemento.get(&quot;tags&quot;, {})
+        centro = elemento if elemento[&quot;type&quot;] == &quot;node&quot; else elemento.get(&quot;center&quot;, {})
+        try:
+            lat, lon = float(centro[&quot;lat&quot;]), float(centro[&quot;lon&quot;])
+            if not math.isfinite(lat) or not math.isfinite(lon) or not (-90 &lt;= lat &lt;= 90 and -180 &lt;= lon &lt;= 180):
+                raise ValueError(&quot;Coordenada inválida&quot;)
+        except (KeyError, TypeError, ValueError):
+            rechazados.append({&quot;osm_type&quot;: elemento.get(&quot;type&quot;), &quot;osm_id&quot;: elemento.get(&quot;id&quot;),
+                               &quot;motivo&quot;: &quot;Coordenadas ausentes o inválidas&quot;})
+            continue
+        fila = {&quot;place_id&quot;: f&quot;osm_{elemento[&#x27;type&#x27;]}_{elemento[&#x27;id&#x27;]}&quot;,
+                &quot;osm_type&quot;: elemento[&quot;type&quot;], &quot;osm_id&quot;: int(elemento[&quot;id&quot;]),
+                &quot;name&quot;: texto(etiquetas.get(&quot;name&quot;) or etiquetas.get(&quot;name:it&quot;) or etiquetas.get(&quot;name:en&quot;)),
+                &quot;category&quot;: categoria(etiquetas), &quot;lat&quot;: lat, &quot;lon&quot;: lon,
+                &quot;coordinate_method&quot;: &quot;node&quot; if elemento[&quot;type&quot;] == &quot;node&quot; else &quot;bounding_box_center&quot;,
+                &quot;source_url&quot;: f&quot;https://www.openstreetmap.org/{elemento[&#x27;type&#x27;]}/{elemento[&#x27;id&#x27;]}&quot;,
+                &quot;retrieved_at_utc&quot;: fecha, &quot;tags_json&quot;: json.dumps(etiquetas, ensure_ascii=False, sort_keys=True)}
+        for campo in [&quot;tourism&quot;, &quot;amenity&quot;, &quot;historic&quot;, &quot;leisure&quot;, &quot;place&quot;, &quot;building&quot;, &quot;religion&quot;,
+                      &quot;opening_hours&quot;, &quot;wheelchair&quot;, &quot;outdoor_seating&quot;, &quot;cuisine&quot;, &quot;website&quot;, &quot;restaurant&quot;]:
+            fila[campo] = texto(etiquetas.get(campo) or (etiquetas.get(&quot;contact:website&quot;) if campo == &quot;website&quot; else None))
+        fila[&quot;wheelchair_access&quot;] = {&quot;yes&quot;: &quot;yes&quot;, &quot;no&quot;: &quot;no&quot;, &quot;limited&quot;: &quot;limited&quot;,
+                                     &quot;designated&quot;: &quot;designated&quot;}.get(fila[&quot;wheelchair&quot;])
+        fila[&quot;outdoor_seating_explicit&quot;] = {&quot;yes&quot;: True, &quot;no&quot;: False}.get(fila[&quot;outdoor_seating&quot;])
+        fila[&quot;hotel_restaurant_explicit&quot;] = (
+            {&quot;yes&quot;: True, &quot;no&quot;: False}.get(fila[&quot;restaurant&quot;]) if fila[&quot;tourism&quot;] == &quot;hotel&quot; else None)
+        fila[&quot;address&quot;] = texto(&quot; &quot;.join(str(etiquetas.get(k, &quot;&quot;)) for k in
+                                        [&quot;addr:street&quot;, &quot;addr:housenumber&quot;, &quot;addr:postcode&quot;, &quot;addr:city&quot;]))
+        filas.append(fila)
+    if not filas:
+        raise ValueError(&quot;No quedaron lugares con coordenadas válidas.&quot;)
+    lugares = pd.DataFrame(filas).drop_duplicates([&quot;osm_type&quot;, &quot;osm_id&quot;]).sort_values(&quot;place_id&quot;).reset_index(drop=True)
+    for campo in [&quot;outdoor_seating_explicit&quot;, &quot;hotel_restaurant_explicit&quot;]:
+        lugares[campo] = lugares[campo].astype(&quot;boolean&quot;)
+    if not (lugares.lat.between(41, 43) &amp; lugares.lon.between(11, 14)).all():
+        raise ValueError(&quot;Se encontraron coordenadas fuera del entorno de Roma.&quot;)
+    lugares[&quot;distance_colosseum_m&quot;] = distancia_m(41.8902, 12.4922, lugares.lat, lugares.lon).round(2)
+    limpieza = {&quot;elementos_recibidos&quot;: len(datos[&quot;elements&quot;]), &quot;lugares_validos&quot;: len(lugares),
+                &quot;duplicados_eliminados&quot;: len(filas) - len(lugares), &quot;rechazados&quot;: rechazados}
+    return lugares, limpieza
+
+
+def agrupar_puntos(lugares, malla):
+    &quot;&quot;&quot;Varios lugares comparten consulta; sus coordenadas originales se conservan.&quot;&quot;&quot;
+    lugares = lugares.copy()
+    lat = (lugares.lat / malla).round().mul(malla).round(6)
+    lon = (lugares.lon / malla).round().mul(malla).round(6)
+    lugares[&quot;point_id&quot;] = [f&quot;grid_{a:.5f}_{b:.5f}&quot; for a, b in zip(lat, lon)]
+    puntos = pd.DataFrame({&quot;point_id&quot;: lugares.point_id, &quot;requested_lat&quot;: lat,
+                           &quot;requested_lon&quot;: lon}).drop_duplicates(&quot;point_id&quot;)
+    puntos[&quot;label&quot;], puntos[&quot;kind&quot;] = &quot;Punto de consulta agrupado&quot;, &quot;query_grid&quot;
+    puntos = pd.concat([puntos, pd.DataFrame(REFERENCIAS)], ignore_index=True).sort_values(&quot;point_id&quot;).reset_index(drop=True)
+    lugares = lugares.merge(puntos[[&quot;point_id&quot;, &quot;requested_lat&quot;, &quot;requested_lon&quot;]], on=&quot;point_id&quot;, validate=&quot;many_to_one&quot;)
+    lugares[&quot;distance_to_query_point_m&quot;] = distancia_m(
+        lugares.lat, lugares.lon, lugares.requested_lat, lugares.requested_lon).round(2)
+    return lugares, puntos
+
+
+# 3. Pasar las respuestas meteorológicas a tablas.
+def comprobar_seccion(respuesta, seccion, variables):
+    valores = respuesta[seccion]
+    for variable in variables:
+        if variable not in valores or respuesta[f&quot;{seccion}_units&quot;].get(variable) != UNIDADES[variable]:
+            raise ValueError(f&quot;Variable o unidad incorrecta: {seccion}.{variable}&quot;)
+    if seccion != &quot;current&quot;:
+        n = len(valores[&quot;time&quot;])
+        if any(len(valores[v]) != n for v in variables):
+            raise ValueError(f&quot;Series incompletas en {seccion}.&quot;)
+    return valores
+
+
+def tiempos(epoch):
+    fecha = pd.to_datetime(epoch, unit=&quot;s&quot;, utc=True)
+    return fecha.isoformat(), fecha.tz_convert(&quot;Europe/Rome&quot;).isoformat()
+
+
+def normalizar_clima(captura, puntos):
+    actuales, horarios, coordenadas = [], [], []
+    contexto = captura[&quot;contexto&quot;]
+    asignados = []
+    for lote in contexto[&quot;forecasts&quot;]:
+        nombre = lote[&quot;file&quot;]
+        fuente = captura[&quot;respuestas&quot;][nombre]
+        respuesta = json.loads(fuente[&quot;contenido&quot;])
+        ubicaciones = respuesta if isinstance(respuesta, list) else [respuesta]
+        ids = lote[&quot;point_ids&quot;]
+        if len(ubicaciones) != len(ids):
+            raise ValueError(f&quot;Cantidad de ubicaciones incorrecta en {nombre}.&quot;)
+        asignados.extend(ids)
+        for punto, ubicacion in zip(ids, ubicaciones):
+            actual = comprobar_seccion(ubicacion, &quot;current&quot;, ACTUAL)
+            horario = comprobar_seccion(ubicacion, &quot;hourly&quot;, HORARIO)
+            fecha = fuente[&quot;meta&quot;][&quot;retrieved_at_utc&quot;]
+            coordenadas.append({&quot;point_id&quot;: punto, &quot;model_lat&quot;: ubicacion[&quot;latitude&quot;],
+                                &quot;model_lon&quot;: ubicacion[&quot;longitude&quot;], &quot;elevation_m&quot;: ubicacion.get(&quot;elevation&quot;),
+                                &quot;retrieved_at_utc&quot;: fecha, &quot;raw_file&quot;: nombre})
+            utc, local = tiempos(actual[&quot;time&quot;])
+            actuales.append({&quot;point_id&quot;: punto, &quot;time_utc&quot;: utc, &quot;time_local&quot;: local,
+                             **{v: actual[v] for v in ACTUAL}, &quot;interval_seconds&quot;: actual.get(&quot;interval&quot;),
+                             &quot;record_kind&quot;: &quot;current_model&quot;, &quot;retrieved_at_utc&quot;: fecha})
+            for i, epoch in enumerate(horario[&quot;time&quot;]):
+                utc, local = tiempos(epoch)
+                horarios.append({&quot;point_id&quot;: punto, &quot;time_utc&quot;: utc, &quot;time_local&quot;: local,
+                                 **{v: horario[v][i] for v in HORARIO},
+                                 &quot;record_kind&quot;: &quot;forecast&quot;, &quot;retrieved_at_utc&quot;: fecha})
+    if len(set(asignados)) != len(asignados) or set(asignados) != set(puntos.point_id):
+        raise ValueError(&quot;Hay puntos repetidos, desconocidos o sin respuesta meteorológica.&quot;)
+    puntos = puntos.merge(pd.DataFrame(coordenadas), on=&quot;point_id&quot;, validate=&quot;one_to_one&quot;)
+    fuente = captura[&quot;respuestas&quot;][&quot;archive.json&quot;]
+    archivo = json.loads(fuente[&quot;contenido&quot;])
+    diario = comprobar_seccion(archivo, &quot;daily&quot;, DIARIO)
+    fechas = pd.date_range(contexto[&quot;history_start&quot;], contexto[&quot;history_end&quot;]).strftime(&quot;%Y-%m-%d&quot;).tolist()
+    if diario[&quot;time&quot;] != fechas:
+        raise ValueError(&quot;Las fechas históricas no coinciden con el mes solicitado.&quot;)
+    historia = pd.DataFrame([
+        {&quot;point_id&quot;: &quot;coliseo&quot;, &quot;date_local&quot;: dia, **{v: diario[v][i] for v in DIARIO},
+         &quot;timezone&quot;: &quot;Europe/Rome&quot;, &quot;model_lat&quot;: archivo[&quot;latitude&quot;], &quot;model_lon&quot;: archivo[&quot;longitude&quot;],
+         &quot;record_kind&quot;: &quot;historical_model&quot;, &quot;retrieved_at_utc&quot;: fuente[&quot;meta&quot;][&quot;retrieved_at_utc&quot;]}
+        for i, dia in enumerate(diario[&quot;time&quot;])])
+    return puntos, pd.DataFrame(actuales), pd.DataFrame(horarios), historia
+
+
+def validar_clima(tabla, clave):
+    if tabla.duplicated(clave).any():
+        raise ValueError(f&quot;Registros meteorológicos repetidos: {clave}&quot;)
+    for campo in [c for c in tabla if c in UNIDADES]:
+        tabla[campo] = pd.to_numeric(tabla[campo], errors=&quot;raise&quot;)
+        conocidos = tabla[campo].dropna()
+        if not np.isfinite(conocidos).all():
+            raise ValueError(f&quot;Valor no finito en {campo}&quot;)
+        if campo == &quot;precipitation_probability&quot; and not conocidos.between(0, 100).all():
+            raise ValueError(&quot;La probabilidad debe estar entre 0 y 100.&quot;)
+        if campo.startswith((&quot;precipitation&quot;, &quot;rain&quot;, &quot;wind_&quot;)) and (conocidos &lt; 0).any():
+            raise ValueError(f&quot;Valor negativo en {campo}&quot;)
+    return tabla
+
+
+def procesar(captura):
+    contexto = captura[&quot;contexto&quot;]
+    # Se verifica cada respuesta antes de usarla, incluso en modo sin conexión.
+    for nombre, fuente in captura[&quot;respuestas&quot;].items():
+        contenido = fuente[&quot;contenido&quot;].encode(&quot;utf-8&quot;)
+        if hashlib.sha256(contenido).hexdigest() != fuente[&quot;meta&quot;][&quot;sha256&quot;]:
+            raise ValueError(f&quot;La respuesta guardada cambió: {nombre}&quot;)
+    fuente = captura[&quot;respuestas&quot;][&quot;overpass.json&quot;]
+    lugares, limpieza = limpiar_lugares(json.loads(fuente[&quot;contenido&quot;]), fuente[&quot;meta&quot;][&quot;retrieved_at_utc&quot;])
+    lugares, puntos = agrupar_puntos(lugares, contexto[&quot;config&quot;][&quot;grid_degrees&quot;])
+    puntos, actual, horario, historia = normalizar_clima(captura, puntos)
+    validar_clima(actual, [&quot;point_id&quot;, &quot;time_utc&quot;])
+    validar_clima(horario, [&quot;point_id&quot;, &quot;time_utc&quot;])
+    validar_clima(historia, [&quot;point_id&quot;, &quot;date_local&quot;])
+    for campo, minimo, maximo in [(&quot;model_lat&quot;, -90, 90), (&quot;model_lon&quot;, -180, 180)]:
+        if not puntos[campo].between(minimo, maximo).all() or not historia[campo].between(minimo, maximo).all():
+            raise ValueError(f&quot;Coordenadas meteorológicas inválidas: {campo}&quot;)
+    horas = contexto[&quot;config&quot;][&quot;forecast_days&quot;] * 24
+    for _, grupo in horario.groupby(&quot;point_id&quot;):
+        fechas = pd.to_datetime(grupo.time_utc, utc=True)
+        if len(grupo) != horas or not fechas.diff().dropna().eq(pd.Timedelta(hours=1)).all():
+            raise ValueError(&quot;Pronóstico horario incompleto o desordenado.&quot;)
+    if not set(lugares.point_id).issubset(set(actual.point_id)):
+        raise ValueError(&quot;Hay lugares sin clima asociado.&quot;)
+    integrados = lugares.merge(actual, on=&quot;point_id&quot;, suffixes=(&quot;&quot;, &quot;_weather&quot;), validate=&quot;many_to_one&quot;)
+    tablas = {&quot;osm_places&quot;: lugares, &quot;weather_points&quot;: puntos, &quot;weather_current&quot;: actual,
+              &quot;weather_hourly&quot;: horario, &quot;weather_history_daily&quot;: historia,
+              &quot;places_weather_current&quot;: integrados}
+    return tablas, limpieza
+
+
+# 4. Guardar seis CSV y un resumen. El script no genera notebooks ni HTML.
+def leer_captura(ruta):
+    with zipfile.ZipFile(ruta) as archivo:
+        return json.loads(archivo.read(&quot;captura.json&quot;))
+
+
+def guardar(tablas, limpieza, captura, destino, modo):
+    campos = [&quot;name&quot;, &quot;opening_hours&quot;, &quot;wheelchair_access&quot;,
+              &quot;outdoor_seating_explicit&quot;, &quot;hotel_restaurant_explicit&quot;]
+    lugares = tablas[&quot;osm_places&quot;]
+    resumen = {
+        &quot;modo&quot;: modo, &quot;captura_utc&quot;: captura[&quot;contexto&quot;][&quot;reference_now_utc&quot;],
+        &quot;procesado_utc&quot;: datetime.now(timezone.utc).isoformat(timespec=&quot;seconds&quot;),
+        &quot;limpieza&quot;: limpieza,
+        &quot;tablas&quot;: {n: {&quot;filas&quot;: len(t), &quot;columnas&quot;: len(t.columns)} for n, t in tablas.items()},
+        &quot;categorias&quot;: {k: int(v) for k, v in lugares.category.value_counts().items()},
+        &quot;cobertura&quot;: {c: {&quot;presentes&quot;: int(lugares[c].notna().sum()),
+                         &quot;porcentaje&quot;: round(float(lugares[c].notna().mean() * 100), 2)} for c in campos},
+        &quot;validacion&quot;: &quot;Claves únicas, referencias completas, unidades y series comprobadas&quot;,
+    }
+    destino.parent.mkdir(parents=True, exist_ok=True)
+    # Se preparan todas las salidas antes de sustituir los datos anteriores.
+    with tempfile.TemporaryDirectory(dir=destino.parent) as temporal:
+        carpeta = Path(temporal)
+        for nombre, tabla in tablas.items():
+            tabla.to_csv(carpeta / f&quot;{nombre}.csv&quot;, index=False, encoding=&quot;utf-8-sig&quot;, lineterminator=&quot;\n&quot;)
+        resumen[&quot;sha256_csv&quot;] = {p.name: hashlib.sha256(p.read_bytes()).hexdigest() for p in carpeta.glob(&quot;*.csv&quot;)}
+        with zipfile.ZipFile(carpeta / &quot;captura_fuentes.zip&quot;, &quot;w&quot;, compression=zipfile.ZIP_DEFLATED) as archivo:
+            archivo.writestr(&quot;captura.json&quot;, json.dumps(captura, ensure_ascii=False, allow_nan=False))
+        (carpeta / &quot;resumen.json&quot;).write_text(json.dumps(resumen, ensure_ascii=False, indent=2), encoding=&quot;utf-8&quot;)
+        destino.mkdir(parents=True, exist_ok=True)
+        for ruta in carpeta.iterdir():
+            ruta.replace(destino / ruta.name)
+    print(&quot;\nCaptura:&quot;, resumen[&quot;captura_utc&quot;], &quot;| Modo:&quot;, modo)
+    print(pd.DataFrame([{&quot;tabla&quot;: n, **v} for n, v in resumen[&quot;tablas&quot;].items()]).to_string(index=False))
+    print(&quot;\nCategorías:\n&quot; + lugares.category.value_counts().to_string())
+    print(&quot;\nCobertura:\n&quot; + pd.DataFrame(resumen[&quot;cobertura&quot;]).T.to_string())
+    print(&quot;\nArchivos guardados en&quot;, destino.resolve())
+
+
+# 5. Elegir una nueva consulta o reproducir la captura incluida.
+def main():
+    argumentos = argparse.ArgumentParser(description=__doc__)
+    argumentos.add_argument(&quot;--reprocesar&quot;, action=&quot;store_true&quot;,
+                            help=&quot;Usar la captura guardada, sin consultar Internet.&quot;)
+    argumentos.add_argument(&quot;--captura&quot;, type=Path, default=CARPETA / &quot;datos&quot; / &quot;captura_fuentes.zip&quot;,
+                            help=&quot;Captura ZIP que se leerá con --reprocesar.&quot;)
+    argumentos.add_argument(&quot;--salida&quot;, type=Path, default=CARPETA / &quot;datos&quot;,
+                            help=&quot;Carpeta donde se guardarán los seis CSV, la captura y el resumen.&quot;)
+    opciones = argumentos.parse_args()
+    try:
+        captura = leer_captura(opciones.captura) if opciones.reprocesar else obtener_fuentes()
+        tablas, limpieza = procesar(captura)
+        guardar(tablas, limpieza, captura, opciones.salida,
+                &quot;reprocesamiento&quot; if opciones.reprocesar else &quot;consulta_api&quot;)
+    except (requests.RequestException, ValueError, RuntimeError, OSError, KeyError, zipfile.BadZipFile) as error:
+        argumentos.exit(1, f&quot;\nNo se completó la extracción: {error}\n&quot;)
+
+
+if __name__ == &quot;__main__&quot;:
+    main()
+
+</code></pre></details>
+<h2>4. Archivos de datos y comprobaciones</h2>
+<table><thead><tr><th>Archivo</th><th>Contenido</th></tr></thead><tbody><tr><td>osm_places.csv</td><td>Lugares y etiquetas de OSM; clave place_id.</td></tr><tr><td>weather_points.csv</td><td>Puntos solicitados y coordenadas devueltas por el pronóstico; clave point_id.</td></tr><tr><td>weather_current.csv</td><td>Condiciones actuales modeladas por punto y hora.</td></tr><tr><td>weather_hourly.csv</td><td>Pronóstico horario por punto y hora.</td></tr><tr><td>weather_history_daily.csv</td><td>Histórico diario de la referencia central; coordenadas de su propio modelo.</td></tr><tr><td>places_weather_current.csv</td><td>Unión de lugares con condiciones actuales; tabla derivada.</td></tr><tr><td>captura_fuentes.zip</td><td>Una captura: respuestas originales y sus URL, parámetros, fechas y SHA-256.</td></tr><tr><td>resumen.json</td><td>Recuentos, cobertura, limpieza y SHA-256 de los seis CSV.</td></tr></tbody></table>
+<p>Se comprueban las claves, las relaciones entre puntos y lugares, las unidades y las 192 horas de cada punto.
+Se rechazan probabilidades fuera de 0–100, precipitación o viento negativos, coordenadas inválidas y series incompletas.
+Los datos ausentes se conservan y se informan mediante la cobertura.</p>
+<p><strong>Prueba de reproducción:</strong> se ejecutó <code>python extraer.py --reprocesar</code> y se compararon los seis CSV
+con los del paquete original: los archivos coinciden byte por byte (SHA-256 iguales).</p>
+<p><strong>Estado de la descarga nueva:</strong> no pudo verificarse en esta sesión debido a un fallo de resolución DNS.
+La comprobación anterior usa las respuestas originales de las API; no se presenta como una consulta nueva.
+Si una fuente falla, el script informa el error y no guarda esa extracción como exitosa.</p>
+<h2 id="resumen">5. Resumen final de los datos extraídos</h2>
+<table><thead><tr><th>Tabla CSV</th><th>Filas</th><th>Columnas</th></tr></thead><tbody><tr><td>osm_places</td><td>12640</td><td>33</td></tr><tr><td>weather_points</td><td>72</td><td>10</td></tr><tr><td>weather_current</td><td>72</td><td>12</td></tr><tr><td>weather_hourly</td><td>13824</td><td>12</td></tr><tr><td>weather_history_daily</td><td>31</td><td>12</td></tr><tr><td>places_weather_current</td><td>12640</td><td>44</td></tr></tbody></table>
+<p>La captura contiene <strong>12.640 elementos OSM</strong>, distribuidos en 22 categorías. Se consultaron <strong>72 puntos</strong>:
+70 agrupaciones y las referencias del Coliseo y el Vaticano. La tabla integrada conserva una fila por elemento OSM.</p>
+<h3>Categorías principales</h3><div class="grafica"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 500" role="img" aria-label="Doce categorías con más elementos OSM en la captura">
+<title>Doce categorías con más elementos OSM en la captura</title><defs><marker id="flecha" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0L10 5L0 10Z" fill="#526b78"/></marker></defs><rect width="1000" height="500" fill="#fff"/><text x="210" y="44" text-anchor="end" font-family="Segoe UI,Arial" font-size="16">restaurante</text><rect x="225" y="25" width="660.00" height="25" fill="#33776d"/><text x="897.00" y="44" font-family="Segoe UI,Arial" font-size="16">3325</text><text x="210" y="81" text-anchor="end" font-family="Segoe UI,Arial" font-size="16">cafeteria</text><rect x="225" y="62" width="441.26" height="25" fill="#33776d"/><text x="678.26" y="81" font-family="Segoe UI,Arial" font-size="16">2223</text><text x="210" y="118" text-anchor="end" font-family="Segoe UI,Arial" font-size="16">parque</text><rect x="225" y="99" width="233.23" height="25" fill="#33776d"/><text x="470.23" y="118" font-family="Segoe UI,Arial" font-size="16">1175</text><text x="210" y="155" text-anchor="end" font-family="Segoe UI,Arial" font-size="16">hotel</text><rect x="225" y="136" width="182.02" height="25" fill="#33776d"/><text x="419.02" y="155" font-family="Segoe UI,Arial" font-size="16">917</text><text x="210" y="192" text-anchor="end" font-family="Segoe UI,Arial" font-size="16">obra_arte</text><rect x="225" y="173" width="136.57" height="25" fill="#33776d"/><text x="373.57" y="192" font-family="Segoe UI,Arial" font-size="16">688</text><text x="210" y="229" text-anchor="end" font-family="Segoe UI,Arial" font-size="16">sitio_arqueologico</text><rect x="225" y="210" width="108.38" height="25" fill="#33776d"/><text x="345.38" y="229" font-family="Segoe UI,Arial" font-size="16">546</text><text x="210" y="266" text-anchor="end" font-family="Segoe UI,Arial" font-size="16">ruinas</text><rect x="225" y="247" width="98.26" height="25" fill="#33776d"/><text x="335.26" y="266" font-family="Segoe UI,Arial" font-size="16">495</text><text x="210" y="303" text-anchor="end" font-family="Segoe UI,Arial" font-size="16">iglesia</text><rect x="225" y="284" width="94.29" height="25" fill="#33776d"/><text x="331.29" y="303" font-family="Segoe UI,Arial" font-size="16">475</text><text x="210" y="340" text-anchor="end" font-family="Segoe UI,Arial" font-size="16">bar</text><rect x="225" y="321" width="91.31" height="25" fill="#33776d"/><text x="328.31" y="340" font-family="Segoe UI,Arial" font-size="16">460</text><text x="210" y="377" text-anchor="end" font-family="Segoe UI,Arial" font-size="16">plaza</text><rect x="225" y="358" width="79.20" height="25" fill="#33776d"/><text x="316.20" y="377" font-family="Segoe UI,Arial" font-size="16">399</text><text x="210" y="414" text-anchor="end" font-family="Segoe UI,Arial" font-size="16">memorial</text><rect x="225" y="395" width="77.41" height="25" fill="#33776d"/><text x="314.41" y="414" font-family="Segoe UI,Arial" font-size="16">390</text><text x="210" y="451" text-anchor="end" font-family="Segoe UI,Arial" font-size="16">lugar_culto</text><rect x="225" y="432" width="57.17" height="25" fill="#33776d"/><text x="294.17" y="451" font-family="Segoe UI,Arial" font-size="16">288</text><text x="225" y="488" font-family="Segoe UI,Arial" font-size="15" fill="#53626b">Elementos OSM; no corresponde al número de visitantes.</text></svg></div>
+<details><summary>Ver las 22 categorías</summary><table><thead><tr><th>Categoría</th><th>Elementos OSM</th></tr></thead><tbody><tr><td>restaurante</td><td>3325</td></tr><tr><td>cafeteria</td><td>2223</td></tr><tr><td>parque</td><td>1175</td></tr><tr><td>hotel</td><td>917</td></tr><tr><td>obra_arte</td><td>688</td></tr><tr><td>sitio_arqueologico</td><td>546</td></tr><tr><td>ruinas</td><td>495</td></tr><tr><td>iglesia</td><td>475</td></tr><tr><td>bar</td><td>460</td></tr><tr><td>plaza</td><td>399</td></tr><tr><td>memorial</td><td>390</td></tr><tr><td>lugar_culto</td><td>288</td></tr><tr><td>atractivo</td><td>259</td></tr><tr><td>pub</td><td>231</td></tr><tr><td>casa_huespedes</td><td>229</td></tr><tr><td>museo</td><td>151</td></tr><tr><td>teatro</td><td>129</td></tr><tr><td>monumento</td><td>82</td></tr><tr><td>hostal</td><td>75</td></tr><tr><td>centro_cultural</td><td>59</td></tr><tr><td>galeria</td><td>28</td></tr><tr><td>castillo</td><td>16</td></tr></tbody></table></details>
+<h3>Cobertura de atributos</h3>
+<table><thead><tr><th>Atributo</th><th>Presentes</th><th>Ausentes</th><th>Cobertura</th></tr></thead><tbody><tr><td>name</td><td>10240</td><td>2400</td><td>81.01 %</td></tr><tr><td>opening_hours</td><td>1716</td><td>10924</td><td>13.58 %</td></tr><tr><td>wheelchair_access</td><td>860</td><td>11780</td><td>6.8 %</td></tr><tr><td>outdoor_seating_explicit</td><td>888</td><td>11752</td><td>7.03 %</td></tr><tr><td>hotel_restaurant_explicit</td><td>0</td><td>12640</td><td>0.0 %</td></tr></tbody></table>
+<p>La ausencia de <code>hotel_restaurant_explicit</code> no demuestra que no existan hoteles con restaurante.
+La tabla refleja las etiquetas explícitas recuperadas. Sus valores ausentes incluyen registros donde el atributo no aplica.</p>
+<h3>Ejemplo de condiciones actuales de la captura</h3>
+<table><thead><tr><th>Punto</th><th>Validez UTC</th><th>Temperatura (°C)</th><th>Precipitación (mm)</th><th>Viento (km/h)</th></tr></thead><tbody><tr><td>coliseo</td><td>2026-11-17T23:45:00+00:00</td><td>17.8</td><td>0.0</td><td>11.7</td></tr><tr><td>vaticano</td><td>2026-11-17T23:45:00+00:00</td><td>17.9</td><td>0.0</td><td>10.3</td></tr></tbody></table>
+<p>Son condiciones de la captura del 17 de noviembre de 2026, conservadas como evidencia. Los valores meteorológicos y las etiquetas
+pueden cambiar. Los recuentos corresponden a elementos OSM: un mismo lugar físico puede estar representado por un nodo y una vía.</p>
+<h3>Resultado de la limpieza</h3>
+<table><thead><tr><th>Comprobación</th><th>Resultado</th></tr></thead><tbody><tr><td>Elementos recibidos</td><td>12640</td></tr><tr><td>Elementos con coordenadas válidas</td><td>12640</td></tr><tr><td>Registros rechazados por coordenadas</td><td>0</td></tr><tr><td>Claves OSM duplicadas eliminadas</td><td>0</td></tr><tr><td>Puntos sin respuesta meteorológica</td><td>0</td></tr><tr><td>CSV reproducidos idénticamente</td><td>6 de 6</td></tr></tbody></table>
+<h3>Fuentes y atribución</h3>
+<p>© OpenStreetMap contributors, <a href="https://www.openstreetmap.org/copyright">ODbL 1.0</a>.
+Open-Meteo, <a href="https://open-meteo.com/en/licence">CC BY 4.0</a>.
+Documentación: <a href="https://wiki.openstreetmap.org/wiki/Overpass_QL">Overpass QL</a>,
+<a href="https://open-meteo.com/en/docs">Forecast API</a> y
+<a href="https://open-meteo.com/en/docs/historical-weather-api">Historical Weather API</a>.</p>
+</main></body></html>

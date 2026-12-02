@@ -1,0 +1,125 @@
+@prefix ex: <https://example.org/roma/> .
+@prefix schema: <https://schema.org/> .
+@prefix sosa: <http://www.w3.org/ns/sosa/> .
+@prefix time: <http://www.w3.org/2006/time#> .
+@prefix prov: <http://www.w3.org/ns/prov#> .
+@prefix dct: <http://purl.org/dc/terms/> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# Esquema tentativo del entregable 2. No es el RDF completo de los datos.
+# Las cardinalidades del proyecto están documentadas en el HTML.
+# RDFS no impone esas cardinalidades ni sustituye una validación SHACL.
+
+ex:TourismPlace a rdfs:Class ;
+    rdfs:subClassOf schema:Place ;
+    rdfs:label "Lugar de interés de Roma"@es .
+
+ex:WeatherPoint a rdfs:Class ;
+    rdfs:subClassOf schema:Place, sosa:FeatureOfInterest ;
+    rdfs:label "Punto de consulta meteorológica"@es ;
+    rdfs:comment "Ubicación solicitada a la API; no representa una estación física."@es .
+
+ex:CurrentModelObservation a rdfs:Class ;
+    rdfs:subClassOf sosa:Observation ;
+    rdfs:label "Condición actual modelada"@es .
+
+ex:ForecastObservation a rdfs:Class ;
+    rdfs:subClassOf sosa:Observation ;
+    rdfs:label "Pronóstico de una variable"@es .
+
+ex:HistoricalModelObservation a rdfs:Class ;
+    rdfs:subClassOf sosa:Observation ;
+    rdfs:label "Agregado histórico modelado"@es .
+
+# Relación propia de integración. Las demás relaciones reutilizan
+# schema:geo, sosa:hasFeatureOfInterest, sosa:observedProperty,
+# sosa:hasResult, sosa:usedProcedure, sosa:phenomenonTime,
+# time:hasBeginning, time:hasEnd y prov:wasDerivedFrom.
+
+ex:weatherPoint a rdf:Property ;
+    rdfs:domain ex:TourismPlace ; rdfs:range ex:WeatherPoint ;
+    rdfs:label "Punto meteorológico asignado"@es .
+
+# Atributos específicos de los lugares.
+ex:category a rdf:Property ;
+    rdfs:domain ex:TourismPlace ; rdfs:range xsd:string ;
+    rdfs:label "Categoría principal"@es .
+ex:osmType a rdf:Property ;
+    rdfs:domain ex:TourismPlace ; rdfs:range xsd:string ;
+    rdfs:label "Tipo de elemento OSM"@es .
+ex:osmId a rdf:Property ;
+    rdfs:domain ex:TourismPlace ; rdfs:range xsd:integer ;
+    rdfs:label "Identificador numérico OSM"@es .
+ex:osmTags a rdf:Property ;
+    rdfs:domain ex:TourismPlace ; rdfs:range xsd:string ;
+    rdfs:label "Etiquetas originales en texto JSON"@es .
+ex:coordinateMethod a rdf:Property ;
+    rdfs:domain ex:TourismPlace ; rdfs:range xsd:string ;
+    rdfs:label "Método de la coordenada representativa"@es .
+ex:osmOpeningHours a rdf:Property ;
+    rdfs:domain ex:TourismPlace ; rdfs:range xsd:string ;
+    rdfs:label "Horario en sintaxis OSM"@es .
+ex:wheelchairAccess a rdf:Property ;
+    rdfs:domain ex:TourismPlace ; rdfs:range xsd:string ;
+    rdfs:label "Accesibilidad explícita: yes, no, limited o designated"@es .
+ex:outdoorSeating a rdf:Property ;
+    rdfs:domain ex:TourismPlace ; rdfs:range xsd:boolean ;
+    rdfs:label "Terraza o asientos exteriores explícitos"@es .
+ex:hotelRestaurant a rdf:Property ;
+    rdfs:domain ex:TourismPlace ; rdfs:range xsd:boolean ;
+    rdfs:label "Restaurante explícito en hotel"@es .
+ex:distanceToColosseumM a rdf:Property ;
+    rdfs:domain ex:TourismPlace ; rdfs:range xsd:decimal ;
+    rdfs:label "Distancia aproximada al Coliseo en metros"@es .
+ex:distanceToQueryPointM a rdf:Property ;
+    rdfs:domain ex:TourismPlace ; rdfs:range xsd:decimal ;
+    rdfs:label "Distancia aproximada al punto de consulta en metros"@es .
+
+# Atributos del punto y del modelo devuelto.
+ex:pointKind a rdf:Property ;
+    rdfs:domain ex:WeatherPoint ; rdfs:range xsd:string ;
+    rdfs:label "Punto agrupado o referencia"@es .
+ex:modelElevationM a rdf:Property ;
+    rdfs:domain ex:WeatherPoint ; rdfs:range xsd:decimal ;
+    rdfs:label "Elevación devuelta por el modelo en metros"@es .
+ex:sourceFile a rdf:Property ;
+    rdfs:domain ex:WeatherPoint ; rdfs:range xsd:string ;
+    rdfs:label "Nombre de la respuesta original"@es .
+
+# Sin dominio único: se aplican al punto de pronóstico o a una
+# observación histórica cuya celda de modelo puede ser diferente.
+ex:modelLatitude a rdf:Property ;
+    rdfs:range xsd:decimal ; rdfs:label "Latitud devuelta por el modelo"@es .
+ex:modelLongitude a rdf:Property ;
+    rdfs:range xsd:decimal ; rdfs:label "Longitud devuelta por el modelo"@es .
+
+# Fecha de descarga de la representación, no de creación del lugar.
+ex:retrievedAt a rdf:Property ;
+    rdfs:range xsd:dateTime ; rdfs:label "Fecha y hora UTC de descarga"@es .
+
+# Atributos de las observaciones.
+ex:recordKind a rdf:Property ;
+    rdfs:domain sosa:Observation ; rdfs:range xsd:string ;
+    rdfs:label "current_model, forecast o historical_model"@es .
+ex:validTime a rdf:Property ;
+    rdfs:domain sosa:Observation ; rdfs:range xsd:dateTime ;
+    rdfs:label "Marca temporal de validez reportada"@es .
+ex:localDate a rdf:Property ;
+    rdfs:domain sosa:Observation ; rdfs:range xsd:date ;
+    rdfs:label "Fecha reportada del agregado diario"@es .
+ex:timeZone a rdf:Property ;
+    rdfs:domain sosa:Observation ; rdfs:range xsd:string ;
+    rdfs:label "Zona horaria declarada"@es .
+ex:intervalSeconds a rdf:Property ;
+    rdfs:domain sosa:Observation ; rdfs:range xsd:integer ;
+    rdfs:label "Duración del intervalo actual en segundos"@es .
+
+# Los resultados se tiparán con schema:QuantitativeValue.
+# schema:value se usará como xsd:decimal; schema:unitText, como xsd:string.
+# La conversión del entregable 3 creará los recursos de variables
+# sosa:ObservableProperty y sus etiquetas, a partir de las columnas CSV.
+# Los instantes se tiparán time:Instant y usarán time:inXSDDateTimeStamp.
+# Los agregados usarán time:Interval con un inicio y un fin.
+

@@ -1,0 +1,92 @@
+{
+  "modo": "reprocesamiento",
+  "captura_utc": "2026-11-17T23:59:23.500587+00:00",
+  "procesado_utc": "2026-11-27T03:17:06+00:00",
+  "limpieza": {
+    "elementos_recibidos": 12640,
+    "lugares_validos": 12640,
+    "duplicados_eliminados": 0,
+    "rechazados": []
+  },
+  "tablas": {
+    "osm_places": {
+      "filas": 12640,
+      "columnas": 33
+    },
+    "weather_points": {
+      "filas": 72,
+      "columnas": 10
+    },
+    "weather_current": {
+      "filas": 72,
+      "columnas": 12
+    },
+    "weather_hourly": {
+      "filas": 13824,
+      "columnas": 12
+    },
+    "weather_history_daily": {
+      "filas": 31,
+      "columnas": 12
+    },
+    "places_weather_current": {
+      "filas": 12640,
+      "columnas": 44
+    }
+  },
+  "categorias": {
+    "restaurante": 3325,
+    "cafeteria": 2223,
+    "parque": 1175,
+    "hotel": 917,
+    "obra_arte": 688,
+    "sitio_arqueologico": 546,
+    "ruinas": 495,
+    "iglesia": 475,
+    "bar": 460,
+    "plaza": 399,
+    "memorial": 390,
+    "lugar_culto": 288,
+    "atractivo": 259,
+    "pub": 231,
+    "casa_huespedes": 229,
+    "museo": 151,
+    "teatro": 129,
+    "monumento": 82,
+    "hostal": 75,
+    "centro_cultural": 59,
+    "galeria": 28,
+    "castillo": 16
+  },
+  "cobertura": {
+    "name": {
+      "presentes": 10240,
+      "porcentaje": 81.01
+    },
+    "opening_hours": {
+      "presentes": 1716,
+      "porcentaje": 13.58
+    },
+    "wheelchair_access": {
+      "presentes": 860,
+      "porcentaje": 6.8
+    },
+    "outdoor_seating_explicit": {
+      "presentes": 888,
+      "porcentaje": 7.03
+    },
+    "hotel_restaurant_explicit": {
+      "presentes": 0,
+      "porcentaje": 0.0
+    }
+  },
+  "validacion": "Claves únicas, referencias completas, unidades y series comprobadas",
+  "sha256_csv": {
+    "osm_places.csv": "13317083ec940d8e85fc1c534e40660e96f668e497abdeb6b962d3e0c736e07f",
+    "places_weather_current.csv": "a6dd1b82c1870bfaf2319ba4dc66b636a4729d7ba85144292d2b072c50b8b168",
+    "weather_current.csv": "9fd09ac279e7d993111452c41aeca5c45c7578c5261dff07c9991b925e9685c4",
+    "weather_history_daily.csv": "c7ca2acca86377d31088b192a6022d5f2e8dd21799c0b6083a369df18e075d11",
+    "weather_hourly.csv": "975c4575d7b02f4f889cb2047aa87f70750b72428500dd9b7560a65866717f5f",
+    "weather_points.csv": "f5cb6b218f2307d5660bc89b9d3183f6ad0d20cc9809461efb9af758ab5564c3"
+  }
+}

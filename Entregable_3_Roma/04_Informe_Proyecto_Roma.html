@@ -1,0 +1,227 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Informe del proyecto Roma · tres fases</title><style>
+*{box-sizing:border-box}body{margin:0;background:#f0f3f5;color:#253746;font:16px/1.7 "Segoe UI",Arial,sans-serif}
+main{max-width:1200px;margin:30px auto;background:white;padding:45px 56px;border-top:7px solid #245b60}
+h1{font-size:2.15rem;line-height:1.25;color:#214956;margin:10px 0 18px}h2{font-size:1.5rem;color:#245b60;margin-top:40px}
+h3{font-size:1.12rem;margin-top:26px}p{max-width:103ch}header p{margin:5px 0}.sub{color:#5b6f7c}
+.estado{padding:16px 22px;border-left:5px solid #9c7023;background:#fff8eb;margin:26px 0}
+.correcto{border-color:#2f7860;background:#eff8f2}.tabla{overflow:auto}table{border-collapse:collapse;width:100%;font-size:14px;margin:20px 0}
+th,td{border:1px solid #d6dfe5;padding:9px 12px;text-align:left;vertical-align:top}th{background:#edf3f6}
+code{font:13px Consolas,monospace;overflow-wrap:anywhere;background:#f2f5f6;padding:2px 4px}
+pre{overflow:auto;white-space:pre;background:#f4f7f9;border:1px solid #dae2e7;padding:18px;font:13px/1.6 Consolas,monospace}
+pre code{padding:0;background:none}.figura{overflow:auto;border:1px solid #d9e2e7;padding:12px}.figura svg{width:100%;min-width:900px;height:auto}
+figcaption,.small{font-size:13px;color:#596e7b}a{color:#16648a}nav{display:flex;flex-wrap:wrap;gap:20px;margin:25px 0}
+details{margin:15px 0;border:1px solid #dae2e7;padding:12px 18px}summary{font-weight:600;cursor:pointer}
+.pendiente{border:1px dashed #b29662;background:#fffcf5;padding:24px;text-align:center;color:#725a2e;margin:20px 0}
+@media(max-width:700px){main{margin:0;padding:24px 18px}h1{font-size:1.8rem}td,th{padding:7px}}
+@media print{main{margin:0;padding:10px;max-width:none;border:0}body{background:white}nav{display:none}h2{break-after:avoid}
+.figura{break-inside:avoid;overflow:visible}.figura svg{min-width:0}tr{break-inside:avoid}pre{white-space:pre-wrap;font-size:10px}}
+</style></head><body><main>
+<header><p class="sub">Universidad Técnica Particular de Loja · Ciencias de la Computación</p>
+<p>Interoperabilidad de Datos · Tercer entregable</p>
+<h1>Sistema de recomendación turística y climática para Roma: informe de las tres fases</h1>
+<p><strong>Integrantes:</strong> Jean Iñiguez y Erick Toledo</p><p>26 de noviembre de 2026 · Loja, Ecuador</p></header>
+<nav><a href="#fase1">Fase 1: planteamiento</a><a href="#fase2">Fase 2: extracción</a><a href="#fase3">Fase 3: RDF</a><a href="#graphdb">GraphDB y evidencias</a><a href="#conteos">Conteos por clase</a></nav>
+<div class="estado" id="estado-graphdb"><strong>Estado de esta versión:</strong> conversión RDF completa y validada; carga y evidencias de GraphDB pendientes.
+El intento de conexión al servidor local fue bloqueado por los permisos de esta sesión. No se presentan conteos locales como resultados de un repositorio cargado.</div>
+<h2>Resumen</h2>
+<p>El proyecto integra información de lugares de OpenStreetMap con datos meteorológicos de Open-Meteo para apoyar la consulta de actividades turísticas en Roma.
+La primera fase definió el dominio, las fuentes y doce preguntas de competencia. La segunda obtuvo y limpió una captura real, con 12.640 elementos OSM,
+72 puntos de consulta, 13.824 registros horarios y 31 agregados diarios. La tercera convirtió las cinco tablas base completas a RDF según el modelo revisado.
+Se generaron 1.722.409 triples de datos, 106 triples del esquema y 220.602 recursos distintos descritos.
+La sintaxis Turtle se verificó con RDFLib, junto con los conteos de observaciones, resultados y clases. El informe documenta los archivos generados,
+la representación temporal y el procedimiento de carga en GraphDB. La ejecución de esa carga y las capturas del Workbench siguen pendientes de acceso al servidor.</p>
+
+<h2 id="fase1">1. Fase de planteamiento y selección de fuentes</h2>
+<h3>1.1. Problema y objetivo</h3>
+<p>La información sobre lugares turísticos y las condiciones meteorológicas procede de fuentes separadas. Relacionarlas permite consultar qué actividades
+pueden resultar adecuadas según su ubicación, sus atributos registrados y las condiciones del entorno.
+El objetivo es construir una base de conocimiento de turismo y clima para Roma, con identificadores estables y relaciones explícitas entre ambas fuentes.</p>
+<p>Los beneficiarios previstos son visitantes y residentes que buscan opciones culturales y de ocio. Esta etapa prepara datos consultables;
+no incluye una aplicación final de recomendaciones ni un análisis de afluencia de visitantes, porque las fuentes no proporcionan esa información.</p>
+<h3>1.2. Fuentes consideradas</h3>
+<div class="tabla"><table><thead><tr><th>Fuente</th><th>Decisión</th><th>Motivo</th></tr></thead><tbody><tr><td>OpenStreetMap, mediante Overpass</td><td>Seleccionada</td><td>Lugares, coordenadas y etiquetas de turismo, gastronomía, accesibilidad y horarios.</td></tr><tr><td>Open-Meteo</td><td>Seleccionada</td><td>Datos meteorológicos modelados consultables por coordenadas.</td></tr><tr><td>GeoNames</td><td>No seleccionada</td><td>Menor detalle para atributos específicos de establecimientos.</td></tr><tr><td>Wikidata</td><td>No seleccionada como fuente principal</td><td>Útil para monumentos, pero menos uniforme para establecimientos y terrazas.</td></tr></tbody></table></div>
+<h3>1.3. Preguntas de competencia</h3>
+<div class="tabla"><table><thead><tr><th>Pregunta</th><th>Propósito</th><th>Datos o criterio</th></tr></thead><tbody><tr><td>PC1</td><td>Museos y centros culturales de Roma.</td><td>Categorías y nombres de OSM.</td></tr><tr><td>PC2</td><td>Gastronomía a menos de 1 km del Coliseo.</td><td>Distancia derivada y categoría.</td></tr><tr><td>PC3</td><td>Accesibilidad de iglesias, ruinas y parques.</td><td>wheelchairAccess=yes explícito.</td></tr><tr><td>PC4</td><td>Horarios de museos y galerías.</td><td>osmOpeningHours sin interpretar apertura actual.</td></tr><tr><td>PC5</td><td>Hoteles con restaurante explícito en el centro.</td><td>Etiqueta explícita; centro aproximado por radio de 3 km.</td></tr><tr><td>PC6</td><td>Probabilidad de lluvia para las siguientes 24 horas de la captura.</td><td>Serie horaria y referencia temporal original.</td></tr><tr><td>PC7</td><td>Temperatura modelada cerca del Vaticano.</td><td>Punto de referencia independiente.</td></tr><tr><td>PC8</td><td>Máximo de viento del mes anterior de la captura.</td><td>Histórico diario del Coliseo: octubre de 2026.</td></tr><tr><td>PC9</td><td>Restaurantes con terraza y 0 mm para un fin de semana.</td><td>Terraza explícita y serie de precipitación; exige cobertura completa.</td></tr><tr><td>PC10</td><td>Candidatos cubiertos cuando hace frío o llueve.</td><td>Museos/iglesias y condiciones actuales; no certifica toda la infraestructura.</td></tr><tr><td>PC11</td><td>Plazas y ruinas con ráfagas mayores a 20 km/h.</td><td>Integración por punto de consulta.</td></tr><tr><td>PC12</td><td>Alojamientos próximos a cultura y cielo despejado.</td><td>Coordenadas y códigos WMO; requiere evaluar las horas del día elegido.</td></tr></tbody></table></div>
+<p>Estas preguntas conservan el alcance del primer entregable. Su referencia temporal debe ser la captura analizada:
+“actual”, “hoy”, “mes anterior” o “fin de semana” no se interpretan con la fecha de lectura de este informe.</p>
+
+<h2 id="fase2">2. Fase de extracción, limpieza y modelo</h2>
+<h3>2.1. Extracción ejecutada</h3>
+<p>Se utilizó el municipio de Roma identificado por <code>wikidata=Q220</code> y <code>admin_level=8</code>.
+La captura comenzó el <strong>17 de noviembre de 2026 a las 23:59:23 UTC</strong> (18:59:23 en Ecuador).
+Se incluyeron nodos, vías y relaciones de las categorías seleccionadas, sin limitar el resultado a la estimación inicial de 500–1.000 registros.</p>
+<div class="tabla"><table><thead><tr><th>Tabla base</th><th>Filas</th><th>Descripción</th></tr></thead><tbody><tr><td>osm_places</td><td>12.640</td><td>Elementos OSM con atributos y coordenadas.</td></tr><tr><td>weather_points</td><td>72</td><td>70 puntos agrupados y 2 referencias.</td></tr><tr><td>weather_current</td><td>72</td><td>Condiciones actuales modeladas.</td></tr><tr><td>weather_hourly</td><td>13.824</td><td>72 puntos × 8 días × 24 horas.</td></tr><tr><td>weather_history_daily</td><td>31</td><td>Agregados diarios de octubre de 2026 en el Coliseo.</td></tr></tbody></table></div>
+<p>Los lugares se agruparon en puntos de consulta de 0,05°. Se conservaron por separado las coordenadas originales de OSM, las solicitadas a la API
+y las devueltas por el modelo. El punto de Plaza de San Pedro es una referencia del Vaticano y no se incorpora como lugar del municipio de Roma.</p>
+<h3>2.2. Limpieza e integración</h3>
+<p>El script <code>extraer.py</code> normaliza espacios, valida coordenadas y elimina claves OSM duplicadas por tipo e identificador.
+Los valores desconocidos permanecen vacíos. La accesibilidad parcial y los horarios conservan su significado original.
+La integración usa <code>point_id</code>; no depende de que dos fuentes devuelvan coordenadas idénticas.</p>
+<p>Se comprobó que el reprocesamiento de las respuestas originales reproduce byte por byte los seis CSV del entregable 2.
+El tercer entregable usa cinco tablas base: <code>places_weather_current</code> es una unión y no se vuelve a convertir, para evitar duplicar entidades.</p>
+<h3>2.3. Modelo revisado</h3>
+<p>El modelo visual se completó con clases, atributos, tipos de datos y cardinalidades. Reutiliza Schema.org para lugares, coordenadas, conjuntos de datos y valores;
+SOSA para observaciones, variables y procedimientos; OWL-Time para instantes e intervalos; PROV-O para la procedencia; y Dublin Core para las licencias.
+Las extensiones propias se encuentran bajo <code>https://example.org/roma/</code>, un espacio ilustrativo.</p>
+<p>El modelo y la documentación del segundo entregable se conservan en su carpeta independiente:
+<a href="../Entregable_2_Roma/03_Modelo_Datos_Roma.html">03_Modelo_Datos_Roma.html</a>.
+El archivo <code>00_modelo.ttl</code> de esta entrega mantiene las mismas declaraciones RDFS.</p>
+
+<h2 id="fase3">3. Fase de conversión a RDF</h2>
+<h3>3.1. Objetivos de la fase</h3>
+<p>Convertir la captura extraída y preprocesada a RDF de acuerdo con el modelo revisado, conservar su trazabilidad y almacenarla en GraphDB.
+La conversión local está completa; el almacenamiento y sus evidencias deben terminarse cuando el servidor sea accesible.</p>
+<h3>3.2. Código y procedimiento</h3>
+<div class="tabla"><table><thead><tr><th>Función o componente</th><th>Trabajo realizado</th></tr></thead><tbody><tr><td>entradas / validar_entradas</td><td>Lee CSV y captura original; verifica SHA-256, claves, coordenadas y referencias.</td></tr><tr><td>Turtle</td><td>Escribe recursos y propiedades sin mantener todos los triples en memoria.</td></tr><tr><td>metadatos</td><td>Crea las cuatro fuentes, las doce variables y el procedimiento de Open-Meteo.</td></tr><tr><td>lugares_rdf / puntos_rdf</td><td>Representa los lugares, los puntos y sus recursos propios de coordenadas.</td></tr><tr><td>clima_rdf</td><td>Genera una observación y un resultado por cada variable no nula.</td></tr><tr><td>Contador / convertir</td><td>Vuelve a analizar todos los Turtle y contrasta triples y tipos con la generación.</td></tr><tr><td>cargar_graphdb</td><td>Carga en un repositorio vacío y consulta conteos reales por clase y por grafo.</td></tr></tbody></table></div>
+<pre>python -m pip install -r requirements.txt
+python convertir_rdf.py</pre>
+<p>El script obtiene la ruta del entregable 2 a partir de su propia ubicación. La conversión no hace consultas nuevas a OpenStreetMap ni a Open-Meteo.
+Los datos RDF corresponden íntegramente a la captura entregada.</p>
+<h3>3.3. Correspondencias principales</h3>
+<div class="tabla"><table><thead><tr><th>Dato de entrada</th><th>Representación RDF</th></tr></thead><tbody><tr><td>place_id</td><td>URI del lugar y schema:identifier.</td></tr><tr><td>Categoría del lugar</td><td>ex:category y un subtipo Schema.org cuando existe correspondencia.</td></tr><tr><td>lat / lon</td><td>schema:geo → schema:GeoCoordinates con valores xsd:decimal.</td></tr><tr><td>point_id</td><td>ex:weatherPoint del lugar; sosa:hasFeatureOfInterest de la observación.</td></tr><tr><td>Variable meteorológica</td><td>sosa:observedProperty → recurso sosa:ObservableProperty.</td></tr><tr><td>Valor y unidad</td><td>sosa:hasResult → schema:QuantitativeValue con schema:value y schema:unitText.</td></tr><tr><td>time_utc / date_local</td><td>Marca temporal o fecha; sosa:phenomenonTime enlaza un instante o intervalo.</td></tr><tr><td>retrieved_at_utc</td><td>ex:retrievedAt: descarga distinta de la hora de validez.</td></tr><tr><td>Fuente y licencia</td><td>prov:wasDerivedFrom y dct:license en los conjuntos de datos.</td></tr></tbody></table></div>
+<p>Los identificadores de observaciones incluyen la captura, el tipo de registro, el punto, la hora o fecha y la variable.
+Los valores numéricos se tipan como <code>xsd:decimal</code>; los booleanos, identificadores numéricos y fechas conservan sus tipos.
+Los datos ausentes se omiten, sin convertirlos en cero o falso.</p>
+<pre><code>@prefix ex: &lt;https://example.org/roma/&gt; .
+@prefix schema: &lt;https://schema.org/&gt; .
+
+&lt;https://example.org/roma/place/osm_node_10000899357&gt;
+    a ex:TourismPlace, schema:Place, schema:Restaurant ;
+    schema:name &quot;El paisano&quot; ;
+    ex:weatherPoint &lt;https://example.org/roma/point/grid_41.90000_12.50000&gt; .</code></pre>
+<p class="small">Fragmento real abreviado. El archivo de lugares incluye los demás atributos y su procedencia.</p>
+<h3>3.4. Tiempo y resolución</h3>
+<p>La temperatura, la velocidad del viento y el código WMO se representan mediante instantes.
+La precipitación, la lluvia, la probabilidad y las ráfagas horarias usan el intervalo anterior a la marca temporal reportada.
+Las condiciones actuales acumuladas conservan el intervalo de 900 segundos recibido de la API.</p>
+<p>Los agregados históricos usan intervalos diarios de 24 horas con el offset fijo de 3.600 segundos declarado en la respuesta original.
+Se preserva esa convención del proveedor y no se sustituyen los límites por otros calculados con cambios de horario.
+El histórico devuelve una celda distinta de la del pronóstico, por lo que sus coordenadas se conservan en las observaciones históricas.</p>
+<p>La serie del endpoint de pronóstico incluye las horas completas de sus ocho fechas, también las horas anteriores a la descarga del primer día.
+Una consulta sobre horas futuras debe filtrarlas con la referencia temporal de la captura.
+Los puntos consultados no son estaciones físicas ni garantizan el microclima exacto de cada establecimiento.</p>
+<h3>3.5. Archivos RDF generados</h3>
+<div class="tabla"><table><thead><tr><th>Archivo</th><th>Triples</th><th>Tamaño</th><th>Contenido</th></tr></thead><tbody><tr><td>00_modelo.ttl</td><td>106</td><td>0.01 MB</td><td>Esquema</td></tr><tr><td>01_metadatos_y_tiempos.ttl</td><td>1.184</td><td>0.07 MB</td><td>Datos</td></tr><tr><td>02_lugares.ttl</td><td>258.851</td><td>15.92 MB</td><td>Datos</td></tr><tr><td>03_puntos.ttl</td><td>1.152</td><td>0.06 MB</td><td>Datos</td></tr><tr><td>04_clima_actual.ttl</td><td>6.912</td><td>0.51 MB</td><td>Datos</td></tr><tr><td>05_clima_horario_01.ttl</td><td>362.880</td><td>26.77 MB</td><td>Datos</td></tr><tr><td>05_clima_horario_02.ttl</td><td>362.880</td><td>26.77 MB</td><td>Datos</td></tr><tr><td>05_clima_horario_03.ttl</td><td>362.880</td><td>26.77 MB</td><td>Datos</td></tr><tr><td>05_clima_horario_04.ttl</td><td>362.880</td><td>26.77 MB</td><td>Datos</td></tr><tr><td>06_clima_historico.ttl</td><td>2.790</td><td>0.19 MB</td><td>Datos</td></tr></tbody></table></div>
+<p>Los cuatro archivos horarios contienen dos fechas UTC cada uno. Los instantes e intervalos compartidos se describen una sola vez en los metadatos.
+El resultado completo suma <strong>1.722.515 triples</strong> entre datos y esquema.
+La distinción entre ambos se mantiene durante la carga mediante dos grafos nombrados.</p>
+<h3>3.6. Ejemplo del grafo generado</h3>
+<figure><div class="figura"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 810" role="img" aria-label="Vista local de relaciones RDF reales, no captura de GraphDB"><title>Ejemplo real: lugar, punto, temperatura y resultado</title><rect width="1120" height="810" fill="#fff"/><path d="M390 110L650 110" fill="none" stroke="#5c7380" stroke-width="1.7"/><polygon points="650,110 639.0,115.0 639.0,105.0" fill="#5c7380"/><rect x="453.0" y="72" width="134" height="23" fill="white"/><text x="520" y="89" text-anchor="middle" font-family="Arial,sans-serif" font-size="16" fill="#365363">ex:weatherPoint</text><path d="M860 330L860 160" fill="none" stroke="#5c7380" stroke-width="1.7"/><polygon points="860,160 865.0,171.0 855.0,171.0" fill="#5c7380"/><rect x="753.0" y="233" width="214" height="23" fill="white"/><text x="860" y="250" text-anchor="middle" font-family="Arial,sans-serif" font-size="16" fill="#365363">sosa:hasFeatureOfInterest</text><path d="M650 405L390 405" fill="none" stroke="#5c7380" stroke-width="1.7"/><polygon points="390,405 401.0,400.0 401.0,410.0" fill="#5c7380"/><rect x="429.0" y="368" width="182" height="23" fill="white"/><text x="520" y="385" text-anchor="middle" font-family="Arial,sans-serif" font-size="16" fill="#365363">sosa:observedProperty</text><path d="M860 490L860 620" fill="none" stroke="#5c7380" stroke-width="1.7"/><polygon points="860,620 855.0,609.0 865.0,609.0" fill="#5c7380"/><rect x="817.0" y="548" width="126" height="23" fill="white"/><text x="880" y="565" text-anchor="middle" font-family="Arial,sans-serif" font-size="16" fill="#365363">sosa:hasResult</text><path d="M650 465L390 685" fill="none" stroke="#5c7380" stroke-width="1.7"/><polygon points="390,685 395.1675379317294,674.0777039170265 401.6269603463911,681.7115667707177" fill="#5c7380"/><rect x="407.0" y="548" width="166" height="23" fill="white"/><text x="490" y="565" text-anchor="middle" font-family="Arial,sans-serif" font-size="16" fill="#365363">prov:wasDerivedFrom</text><rect x="30" y="40" width="360" height="145" rx="8" fill="white" stroke="#a1b2bb" stroke-width="1.5"/><text x="48" y="70" font-family="Arial,sans-serif" font-weight="bold" font-size="20" fill="#224b59">El paisano</text><text x="48" y="101" font-family="Arial,sans-serif" font-size="16" fill="#344e5b">ex:TourismPlace</text><text x="48" y="124" font-family="Arial,sans-serif" font-size="16" fill="#344e5b">schema:Restaurant</text><text x="48" y="147" font-family="Arial,sans-serif" font-size="16" fill="#344e5b">Elemento OSM de la captura</text><rect x="650" y="40" width="420" height="120" rx="8" fill="white" stroke="#a1b2bb" stroke-width="1.5"/><text x="668" y="70" font-family="Arial,sans-serif" font-weight="bold" font-size="20" fill="#224b59">Punto de consulta</text><text x="668" y="101" font-family="Arial,sans-serif" font-size="16" fill="#344e5b">grid_41.90000_12.50000</text><text x="668" y="124" font-family="Arial,sans-serif" font-size="16" fill="#344e5b">ex:WeatherPoint</text><rect x="650" y="330" width="420" height="160" rx="8" fill="white" stroke="#a1b2bb" stroke-width="1.5"/><text x="668" y="360" font-family="Arial,sans-serif" font-weight="bold" font-size="20" fill="#224b59">Temperatura actual modelada</text><text x="668" y="391" font-family="Arial,sans-serif" font-size="16" fill="#344e5b">ex:CurrentModelObservation</text><text x="668" y="414" font-family="Arial,sans-serif" font-size="16" fill="#344e5b">2026-11-17T23:45:00+00:00</text><text x="668" y="437" font-family="Arial,sans-serif" font-size="16" fill="#344e5b">sosa:Observation</text><rect x="30" y="350" width="360" height="120" rx="8" fill="white" stroke="#a1b2bb" stroke-width="1.5"/><text x="48" y="380" font-family="Arial,sans-serif" font-weight="bold" font-size="20" fill="#224b59">Variable meteorológica</text><text x="48" y="411" font-family="Arial,sans-serif" font-size="16" fill="#344e5b">temperature_2m</text><text x="48" y="434" font-family="Arial,sans-serif" font-size="16" fill="#344e5b">sosa:ObservableProperty</text><rect x="650" y="620" width="420" height="130" rx="8" fill="white" stroke="#a1b2bb" stroke-width="1.5"/><text x="668" y="650" font-family="Arial,sans-serif" font-weight="bold" font-size="20" fill="#224b59">Resultado con unidad</text><text x="668" y="681" font-family="Arial,sans-serif" font-size="16" fill="#344e5b">17.6 °C</text><text x="668" y="704" font-family="Arial,sans-serif" font-size="16" fill="#344e5b">schema:QuantitativeValue</text><rect x="30" y="620" width="360" height="130" rx="8" fill="white" stroke="#a1b2bb" stroke-width="1.5"/><text x="48" y="650" font-family="Arial,sans-serif" font-weight="bold" font-size="20" fill="#224b59">Fuente de la observación</text><text x="48" y="681" font-family="Arial,sans-serif" font-size="16" fill="#344e5b">Open-Meteo · weather_current</text><text x="48" y="704" font-family="Arial,sans-serif" font-size="16" fill="#344e5b">schema:Dataset</text></svg></div><figcaption>Figura 1. Vista local de relaciones y valores reales del RDF generado.
+<strong>No es una captura de GraphDB</strong> y no sustituye las evidencias del Workbench.</figcaption></figure>
+<p>El ejemplo enlaza el lugar “El paisano” con su punto y una observación de temperatura.
+El resultado numérico y la hora se leyeron del archivo RDF de condiciones actuales, no de valores inventados para el dibujo.</p>
+
+<h2 id="conteos">4. Resultados y conteos por clase</h2>
+<div class="tabla"><table><thead><tr><th>Indicador</th><th>Resultado local</th></tr></thead><tbody><tr><td>Triples de datos</td><td>1.722.409</td></tr><tr><td>Triples del modelo</td><td>106</td></tr><tr><td>Recursos distintos descritos</td><td>220.602</td></tr><tr><td>Observaciones</td><td>97.355</td></tr><tr><td>Resultados con unidad</td><td>97.355</td></tr><tr><td>Variables meteorológicas</td><td>12</td></tr><tr><td>Instantes compartidos</td><td>227</td></tr><tr><td>Intervalos compartidos</td><td>224</td></tr></tbody></table></div>
+<div class="tabla"><table><thead><tr><th>Clase RDF explícita</th><th>Nodos distintos</th></tr></thead><tbody><tr><td>time:Instant</td><td>227</td></tr><tr><td>time:Interval</td><td>224</td></tr><tr><td>sosa:FeatureOfInterest</td><td>72</td></tr><tr><td>sosa:ObservableProperty</td><td>12</td></tr><tr><td>sosa:Observation</td><td>97.355</td></tr><tr><td>sosa:Procedure</td><td>1</td></tr><tr><td>ex:CurrentModelObservation</td><td>432</td></tr><tr><td>ex:ForecastObservation</td><td>96.768</td></tr><tr><td>ex:HistoricalModelObservation</td><td>155</td></tr><tr><td>ex:TourismPlace</td><td>12.640</td></tr><tr><td>ex:WeatherPoint</td><td>72</td></tr><tr><td>schema:ArtGallery</td><td>28</td></tr><tr><td>schema:BarOrPub</td><td>691</td></tr><tr><td>schema:CafeOrCoffeeShop</td><td>2.223</td></tr><tr><td>schema:Church</td><td>475</td></tr><tr><td>schema:Dataset</td><td>4</td></tr><tr><td>schema:GeoCoordinates</td><td>12.712</td></tr><tr><td>schema:Hostel</td><td>75</td></tr><tr><td>schema:Hotel</td><td>917</td></tr><tr><td>schema:LodgingBusiness</td><td>229</td></tr><tr><td>schema:Museum</td><td>151</td></tr><tr><td>schema:Park</td><td>1.175</td></tr><tr><td>schema:PerformingArtsTheater</td><td>129</td></tr><tr><td>schema:Place</td><td>12.712</td></tr><tr><td>schema:QuantitativeValue</td><td>97.355</td></tr><tr><td>schema:Restaurant</td><td>3.325</td></tr></tbody></table></div>
+<p>Los conteos corresponden a tipos <code>rdf:type</code> explícitos del grafo de datos, sin inferencias.
+Un recurso puede pertenecer a varias clases: por ejemplo, un restaurante es <code>ex:TourismPlace</code>, <code>schema:Place</code> y <code>schema:Restaurant</code>.
+Por esta razón, sumar la columna de clases no equivale al número de recursos distintos.</p>
+<div class="tabla"><table><thead><tr><th>Origen</th><th>Cálculo de observaciones</th><th>Total</th></tr></thead><tbody><tr><td>Condiciones actuales</td><td>72 filas × 6 variables</td><td>432</td></tr><tr><td>Serie horaria</td><td>13.824 filas × 7 variables</td><td>96.768</td></tr><tr><td>Histórico diario</td><td>31 filas × 5 variables</td><td>155</td></tr><tr><td>Total</td><td>Una observación por variable no nula</td><td>97.355</td></tr></tbody></table></div>
+
+<h2>5. Verificación realizada</h2>
+<p>Se comprobó la integridad de los CSV y de las diez respuestas originales mediante SHA-256.
+Los diez archivos Turtle se volvieron a analizar con RDFLib. Se contrastaron los triples leídos con los emitidos y los recursos tipados con los conteos esperados.
+Las ocho pruebas adicionales verificaron cardinalidades, tipos, intervalos, vocabulario propio, consultas SPARQL sobre un conjunto acotado,
+rechazo de datos inválidos, huellas completas y comportamiento del cliente de carga.</p>
+<p>Las pruebas del transporte HTTP emplearon respuestas simuladas para comprobar el programa y la protección de repositorios con datos.
+<strong>Esas pruebas no son evidencia de una carga real en GraphDB.</strong>
+La validación sintáctica y estructural tampoco certifica que cada etiqueta de OSM describa correctamente el mundo real.</p>
+
+<h2 id="graphdb">6. Almacenamiento y evidencias de GraphDB</h2>
+<h3>6.1. Estado del intento real</h3>
+<p>Se intentó acceder a <code>http://127.0.0.1:7200/repositories/roma_turismo_20261117</code>.
+El sistema bloqueó la conexión con <code>WinError 10013</code>. El registro de evidencia indica
+<code>verificacion=false</code> y ningún archivo cargado. Por tanto, esta versión no afirma que los datos ya estén almacenados en GraphDB.</p>
+<h3>6.2. Procedimiento preparado</h3>
+<ol><li>Abrir GraphDB y crear un repositorio vacío llamado <code>roma_turismo_20261117</code>.</li>
+<li>Seleccionar <code>ruleset=empty</code> para contrastar tipos explícitos.</li>
+<li>Ejecutar el siguiente comando desde una terminal normal del equipo:</li></ol>
+<pre>python convertir_rdf.py --solo-cargar</pre>
+<p>El cargador comprueba primero que el repositorio esté vacío. Envía el esquema a un grafo y los datos a otro mediante la API RDF4J.
+Después consulta los tipos explícitos y el total de triples de ambos grafos, y los contrasta con el resumen local.
+No borra repositorios ni sustituye datos preexistentes.</p>
+<div class="tabla"><table><thead><tr><th>Grafo</th><th>IRI</th></tr></thead><tbody><tr><td>Datos</td><td>https://example.org/roma/graph/20261117T235923500587Z/data</td></tr><tr><td>Modelo</td><td>https://example.org/roma/graph/20261117T235923500587Z/model</td></tr></tbody></table></div>
+<p>Si la carga termina, se generan <code>evidencias/conteos_graphdb.csv</code> y un estado con <code>verificacion=true</code>.
+El total local se utiliza para la comparación; no se copia al archivo de conteos como si proviniera del servidor.</p>
+<h3>6.3. Capturas que faltan</h3>
+<div class="pendiente" id="figura-graphdb-grafo"><strong>Figura 2 pendiente.</strong><br>Captura real del grafo en GraphDB Workbench.<br>Archivo previsto: evidencias/graphdb_grafo.png</div>
+<div class="pendiente" id="figura-graphdb-conteos"><strong>Figura 3 pendiente.</strong><br>Captura real de la consulta de conteos por clase y sus resultados.<br>Archivo previsto: evidencias/graphdb_conteos.png</div>
+<p>Para la vista del grafo puede utilizarse como recurso inicial <code>https://example.org/roma/place/osm_node_10000899357</code>.
+Se debe expandir su punto y las relaciones de observación y resultado dentro del Workbench.</p>
+<h3>6.4. Consultas preparadas para el repositorio</h3>
+<p>Ejecutar una consulta cada vez, conservando sus prefijos. Para comparar conteos con los archivos locales, desactivar las inferencias.
+La sintaxis de estas consultas se validó localmente; su ejecución en el repositorio real queda pendiente de la carga.</p>
+<details><summary>Conteos de nodos por clase</summary><pre><code>PREFIX ex: &lt;https://example.org/roma/&gt;
+PREFIX schema: &lt;https://schema.org/&gt;
+PREFIX sosa: &lt;http://www.w3.org/ns/sosa/&gt;
+PREFIX xsd: &lt;http://www.w3.org/2001/XMLSchema#&gt;
+SELECT ?clase (COUNT(DISTINCT ?nodo) AS ?total)
+WHERE { GRAPH &lt;https://example.org/roma/graph/20261117T235923500587Z/data&gt; { ?nodo a ?clase } }
+GROUP BY ?clase ORDER BY DESC(?total)</code></pre></details><details><summary>PC1. Museos y centros culturales</summary><pre><code>PREFIX ex: &lt;https://example.org/roma/&gt;
+PREFIX schema: &lt;https://schema.org/&gt;
+PREFIX sosa: &lt;http://www.w3.org/ns/sosa/&gt;
+PREFIX xsd: &lt;http://www.w3.org/2001/XMLSchema#&gt;
+SELECT ?lugar ?nombre ?categoria
+WHERE { GRAPH &lt;https://example.org/roma/graph/20261117T235923500587Z/data&gt; {
+  ?lugar a ex:TourismPlace ; ex:category ?categoria .
+  VALUES ?categoria { &quot;museo&quot; &quot;centro_cultural&quot; }
+  OPTIONAL { ?lugar schema:name ?nombre }
+} } ORDER BY ?categoria ?nombre</code></pre></details><details><summary>PC2. Restaurantes, bares y cafeterías a menos de 1 km del Coliseo</summary><pre><code>PREFIX ex: &lt;https://example.org/roma/&gt;
+PREFIX schema: &lt;https://schema.org/&gt;
+PREFIX sosa: &lt;http://www.w3.org/ns/sosa/&gt;
+PREFIX xsd: &lt;http://www.w3.org/2001/XMLSchema#&gt;
+SELECT ?lugar ?nombre ?distancia
+WHERE { GRAPH &lt;https://example.org/roma/graph/20261117T235923500587Z/data&gt; {
+  ?lugar ex:category ?categoria ; ex:distanceToColosseumM ?distancia .
+  VALUES ?categoria { &quot;restaurante&quot; &quot;bar&quot; &quot;cafeteria&quot; }
+  FILTER(?distancia &lt; 1000)
+  OPTIONAL { ?lugar schema:name ?nombre }
+} } ORDER BY ?distancia</code></pre></details><details><summary>PC7. Temperatura modelada cerca del Vaticano en la captura</summary><pre><code>PREFIX ex: &lt;https://example.org/roma/&gt;
+PREFIX schema: &lt;https://schema.org/&gt;
+PREFIX sosa: &lt;http://www.w3.org/ns/sosa/&gt;
+PREFIX xsd: &lt;http://www.w3.org/2001/XMLSchema#&gt;
+SELECT ?hora ?temperatura ?unidad
+WHERE { GRAPH &lt;https://example.org/roma/graph/20261117T235923500587Z/data&gt; {
+  ?observacion a ex:CurrentModelObservation ;
+    sosa:hasFeatureOfInterest &lt;https://example.org/roma/point/vaticano&gt; ;
+    sosa:observedProperty &lt;https://example.org/roma/variable/temperature_2m&gt; ;
+    ex:validTime ?hora ; sosa:hasResult ?resultado .
+  ?resultado schema:value ?temperatura ; schema:unitText ?unidad .
+} }</code></pre></details><details><summary>PC11. Plazas y ruinas con ráfagas modeladas superiores a 20 km/h</summary><pre><code>PREFIX ex: &lt;https://example.org/roma/&gt;
+PREFIX schema: &lt;https://schema.org/&gt;
+PREFIX sosa: &lt;http://www.w3.org/ns/sosa/&gt;
+PREFIX xsd: &lt;http://www.w3.org/2001/XMLSchema#&gt;
+SELECT DISTINCT ?lugar ?nombre ?rafaga
+WHERE { GRAPH &lt;https://example.org/roma/graph/20261117T235923500587Z/data&gt; {
+  ?lugar ex:category ?categoria ; ex:weatherPoint ?punto .
+  VALUES ?categoria { &quot;plaza&quot; &quot;ruinas&quot; &quot;sitio_arqueologico&quot; }
+  OPTIONAL { ?lugar schema:name ?nombre }
+  ?observacion a ex:CurrentModelObservation ;
+    sosa:hasFeatureOfInterest ?punto ;
+    sosa:observedProperty &lt;https://example.org/roma/variable/wind_gusts_10m&gt; ;
+    sosa:hasResult/schema:value ?rafaga .
+  FILTER(?rafaga &gt; 20)
+} } ORDER BY DESC(?rafaga)</code></pre></details>
+
+<h2>7. Cumplimiento y trabajo pendiente</h2>
+<div class="tabla"><table><thead><tr><th>Requisito del enunciado</th><th>Estado</th><th>Evidencia</th></tr></thead><tbody><tr><td>Datos RDF de la extracción completa</td><td>Completado localmente</td><td>Diez Turtle en datos_rdf/.</td></tr><tr><td>Código utilizado para convertir a RDF</td><td>Completado</td><td>convertir_rdf.py y requirements.txt.</td></tr><tr><td>Informe de las tres fases</td><td>Preparado; apartado GraphDB pendiente</td><td>Este documento.</td></tr><tr><td>Almacenamiento en GraphDB</td><td>Pendiente de acceso al servidor</td><td>Cargador preparado; intento real registrado.</td></tr><tr><td>Totales de nodos por clase</td><td>Verificados localmente; falta contraste real del servidor</td><td>conteos_clases.csv; se generará conteos_graphdb.csv al cargar.</td></tr><tr><td>Imágenes del grafo en GraphDB</td><td>Pendiente</td><td>Se incorporarán las capturas reales del Workbench.</td></tr></tbody></table></div>
+<p>La conversión utiliza todos los registros de las tablas base y mantiene las licencias y las fechas de origen.
+Para cerrar el tercer entregable conforme al enunciado, deben completarse la carga real, el contraste de conteos del servidor y las dos capturas.
+La carpeta local permite incorporar esas evidencias sin redistribuir el proyecto como ZIP.</p>
+
+<h2>Referencias y atribución</h2>
+<ul>
+<li>OpenStreetMap contributors. <a href="https://www.openstreetmap.org/copyright">Copyright y licencia ODbL</a>;
+<a href="https://wiki.openstreetmap.org/wiki/Overpass_QL">Overpass QL</a>.</li>
+<li>Open-Meteo. <a href="https://open-meteo.com/en/docs">Forecast API</a>,
+<a href="https://open-meteo.com/en/docs/historical-weather-api">Historical Weather API</a> y
+<a href="https://open-meteo.com/en/licence">licencia CC BY 4.0</a>.</li>
+<li>Schema.org. <a href="https://schema.org/Place">Place</a> y <a href="https://schema.org/QuantitativeValue">QuantitativeValue</a>.</li>
+<li>W3C/OGC. <a href="https://www.w3.org/TR/vocab-ssn/">SOSA/SSN</a>;
+W3C. <a href="https://www.w3.org/TR/owl-time/">Time Ontology in OWL</a> y
+<a href="https://www.w3.org/TR/prov-o/">PROV-O</a>.</li>
+<li>Ontotext/Graphwise. <a href="https://graphdb.ontotext.com/documentation/11.4/load-your-data.html">Carga de datos en GraphDB</a> y
+<a href="https://graphdb.ontotext.com/documentation/11.4/visualize-and-explore.html">Visualización y exploración</a>.</li>
+</ul><p class="small">Se mantiene la declaración de asistencia de IA de las fases previas. Los resultados informados se distinguen de los procedimientos pendientes de ejecutar.</p>
+</main></body></html>

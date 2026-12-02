@@ -1,0 +1,1451 @@
+@base <https://example.org/roma/> .
+@prefix ex: <https://example.org/roma/> .
+@prefix schema: <https://schema.org/> .
+@prefix sosa: <http://www.w3.org/ns/sosa/> .
+@prefix time: <http://www.w3.org/2006/time#> .
+@prefix prov: <http://www.w3.org/ns/prov#> .
+@prefix dct: <http://purl.org/dc/terms/> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+<point/coliseo/geo>
+    rdf:type schema:GeoCoordinates ;
+    schema:latitude "41.8902"^^xsd:decimal ;
+    schema:longitude "12.4922"^^xsd:decimal .
+
+<point/coliseo>
+    rdf:type ex:WeatherPoint ;
+    rdf:type schema:Place ;
+    rdf:type sosa:FeatureOfInterest ;
+    schema:identifier "coliseo"^^xsd:string ;
+    schema:name "Coliseo (referencia centro)"^^xsd:string ;
+    schema:geo <point/coliseo/geo> ;
+    ex:pointKind "reference"^^xsd:string ;
+    ex:sourceFile "forecast_000.json"^^xsd:string ;
+    ex:modelLatitude "41.895107"^^xsd:decimal ;
+    ex:modelLongitude "12.526347"^^xsd:decimal ;
+    ex:retrievedAt "2026-11-17T23:59:36+00:00"^^xsd:dateTime ;
+    prov:wasDerivedFrom <dataset/20261117T235923500587Z/weather_current> ;
+    ex:modelElevationM "23.0"^^xsd:decimal .
+
+<point/grid_41.65000_12.40000/geo>
+    rdf:type schema:GeoCoordinates ;
+    schema:latitude "41.65"^^xsd:decimal ;
+    schema:longitude "12.4"^^xsd:decimal .
+
+<point/grid_41.65000_12.40000>
+    rdf:type ex:WeatherPoint ;
+    rdf:type schema:Place ;
+    rdf:type sosa:FeatureOfInterest ;
+    schema:identifier "grid_41.65000_12.40000"^^xsd:string ;
+    schema:name "Punto de consulta agrupado"^^xsd:string ;
+    schema:geo <point/grid_41.65000_12.40000/geo> ;
+    ex:pointKind "query_grid"^^xsd:string ;
+    ex:sourceFile "forecast_000.json"^^xsd:string ;
+    ex:modelLatitude "41.660564"^^xsd:decimal ;
+    ex:modelLongitude "12.40915"^^xsd:decimal ;
+    ex:retrievedAt "2026-11-17T23:59:36+00:00"^^xsd:dateTime ;
+    prov:wasDerivedFrom <dataset/20261117T235923500587Z/weather_current> ;
+    ex:modelElevationM "0.0"^^xsd:decimal .
+
+<point/grid_41.70000_12.30000/geo>
+    rdf:type schema:GeoCoordinates ;
+    schema:latitude "41.7"^^xsd:decimal ;
+    schema:longitude "12.3"^^xsd:decimal .
+
+<point/grid_41.70000_12.30000>
+    rdf:type ex:WeatherPoint ;
+    rdf:type schema:Place ;
+    rdf:type sosa:FeatureOfInterest ;
+    schema:identifier "grid_41.70000_12.30000"^^xsd:string ;
+    schema:name "Punto de consulta agrupado"^^xsd:string ;
+    schema:geo <point/grid_41.70000_12.30000/geo> ;
+    ex:pointKind "query_grid"^^xsd:string ;
+    ex:sourceFile "forecast_000.json"^^xsd:string ;
+    ex:modelLatitude "41.7575"^^xsd:decimal ;
+    ex:modelLongitude "12.25343"^^xsd:decimal ;
+    ex:retrievedAt "2026-11-17T23:59:36+00:00"^^xsd:dateTime ;
+    prov:wasDerivedFrom <dataset/20261117T235923500587Z/weather_current> ;
+    ex:modelElevationM "0.0"^^xsd:decimal .
+
+<point/grid_41.70000_12.35000/geo>
+    rdf:type schema:GeoCoordinates ;
+    schema:latitude "41.7"^^xsd:decimal ;
+    schema:longitude "12.35"^^xsd:decimal .
+
+<point/grid_41.70000_12.35000>
+    rdf:type ex:WeatherPoint ;
+    rdf:type schema:Place ;
+    rdf:type sosa:FeatureOfInterest ;
+    schema:identifier "grid_41.70000_12.35000"^^xsd:string ;
+    schema:name "Punto de consulta agrupado"^^xsd:string ;
+    schema:geo <point/grid_41.70000_12.35000/geo> ;
+    ex:pointKind "query_grid"^^xsd:string ;
+    ex:sourceFile "forecast_000.json"^^xsd:string ;
+    ex:modelLatitude "41.746307"^^xsd:decimal ;
+    ex:modelLongitude "12.370234"^^xsd:decimal ;
+    ex:retrievedAt "2026-11-17T23:59:36+00:00"^^xsd:dateTime ;
+    prov:wasDerivedFrom <dataset/20261117T235923500587Z/weather_current> ;
+    ex:modelElevationM "5.0"^^xsd:decimal .
+
+<point/grid_41.70000_12.40000/geo>
+    rdf:type schema:GeoCoordinates ;
+    schema:latitude "41.7"^^xsd:decimal ;
+    schema:longitude "12.4"^^xsd:decimal .
+
+<point/grid_41.70000_12.40000>
+    rdf:type ex:WeatherPoint ;
+    rdf:type schema:Place ;
+    rdf:type sosa:FeatureOfInterest ;
+    schema:identifier "grid_41.70000_12.40000"^^xsd:string ;
+    schema:name "Punto de consulta agrupado"^^xsd:string ;
+    schema:geo <point/grid_41.70000_12.40000/geo> ;
+    ex:pointKind "query_grid"^^xsd:string ;
+    ex:sourceFile "forecast_000.json"^^xsd:string ;
+    ex:modelLatitude "41.660564"^^xsd:decimal ;
+    ex:modelLongitude "12.40915"^^xsd:decimal ;
+    ex:retrievedAt "2026-11-17T23:59:36+00:00"^^xsd:dateTime ;
+    prov:wasDerivedFrom <dataset/20261117T235923500587Z/weather_current> ;
+    ex:modelElevationM "28.0"^^xsd:decimal .
+
+<point/grid_41.70000_12.45000/geo>
+    rdf:type schema:GeoCoordinates ;
+    schema:latitude "41.7"^^xsd:decimal ;
+    schema:longitude "12.45"^^xsd:decimal .
+
+<point/grid_41.70000_12.45000>
+    rdf:type ex:WeatherPoint ;
+    rdf:type schema:Place ;
+    rdf:type sosa:FeatureOfInterest ;
+    schema:identifier "grid_41.70000_12.45000"^^xsd:string ;
+    schema:name "Punto de consulta agrupado"^^xsd:string ;
+    schema:geo <point/grid_41.70000_12.45000/geo> ;
+    ex:pointKind "query_grid"^^xsd:string ;
+    ex:sourceFile "forecast_000.json"^^xsd:string ;
+    ex:modelLatitude "41.677696"^^xsd:decimal ;
+    ex:modelLongitude "12.476996"^^xsd:decimal ;
+    ex:retrievedAt "2026-11-17T23:59:36+00:00"^^xsd:dateTime ;
+    prov:wasDerivedFrom <dataset/20261117T235923500587Z/weather_current> ;
+    ex:modelElevationM "78.0"^^xsd:decimal .
+
+<point/grid_41.70000_12.50000/geo>
+    rdf:type schema:GeoCoordinates ;
+    schema:latitude "41.7"^^xsd:decimal ;
+    schema:longitude "12.5"^^xsd:decimal .
+
+<point/grid_41.70000_12.50000>
+    rdf:type ex:WeatherPoint ;
+    rdf:type schema:Place ;
+    rdf:type sosa:FeatureOfInterest ;
+    schema:identifier "grid_41.70000_12.50000"^^xsd:string ;
+    schema:name "Punto de consulta agrupado"^^xsd:string ;
+    schema:geo <point/grid_41.70000_12.50000/geo> ;
+    ex:pointKind "query_grid"^^xsd:string ;
+    ex:sourceFile "forecast_000.json"^^xsd:string ;
+    ex:modelLatitude "41.677696"^^xsd:decimal ;
+    ex:modelLongitude "12.476996"^^xsd:decimal ;
+    ex:retrievedAt "2026-11-17T23:59:36+00:00"^^xsd:dateTime ;
+    prov:wasDerivedFrom <dataset/20261117T235923500587Z/weather_current> ;
+    ex:modelElevationM "98.0"^^xsd:decimal .
+
+<point/grid_41.70000_12.55000/geo>
+    rdf:type schema:GeoCoordinates ;
+    schema:latitude "41.7"^^xsd:decimal ;
+    schema:longitude "12.55"^^xsd:decimal .
+
+<point/grid_41.70000_12.55000>
+    rdf:type ex:WeatherPoint ;
+    rdf:type schema:Place ;
+    rdf:type sosa:FeatureOfInterest ;
+    schema:identifier "grid_41.70000_12.55000"^^xsd:string ;
+    schema:name "Punto de consulta agrupado"^^xsd:string ;
+    schema:geo <point/grid_41.70000_12.55000/geo> ;
+    ex:pointKind "query_grid"^^xsd:string ;
+    ex:sourceFile "forecast_000.json"^^xsd:string ;
+    ex:modelLatitude "41.723606"^^xsd:decimal ;
+    ex:modelLongitude "12.603704"^^xsd:decimal ;
+    ex:retrievedAt "2026-11-17T23:59:36+00:00"^^xsd:dateTime ;
+    prov:wasDerivedFrom <dataset/20261117T235923500587Z/weather_current> ;
+    ex:modelElevationM "119.0"^^xsd:decimal .
+
+<point/grid_41.70000_12.60000/geo>
+    rdf:type schema:GeoCoordinates ;
+    schema:latitude "41.7"^^xsd:decimal ;
+    schema:longitude "12.6"^^xsd:decimal .
+
+<point/grid_41.70000_12.60000>
+    rdf:type ex:WeatherPoint ;
+    rdf:type schema:Place ;
+    rdf:type sosa:FeatureOfInterest ;
+    schema:identifier "grid_41.70000_12.60000"^^xsd:string ;
+    schema:name "Punto de consulta agrupado"^^xsd:string ;
+    schema:geo <point/grid_41.70000_12.60000/geo> ;
+    ex:pointKind "query_grid"^^xsd:string ;
+    ex:sourceFile "forecast_000.json"^^xsd:string ;
+    ex:modelLatitude "41.723606"^^xsd:decimal ;
+    ex:modelLongitude "12.603704"^^xsd:decimal ;
+    ex:retrievedAt "2026-11-17T23:59:36+00:00"^^xsd:dateTime ;
+    prov:wasDerivedFrom <dataset/20261117T235923500587Z/weather_current> ;
+    ex:modelElevationM "147.0"^^xsd:decimal .
+
+<point/grid_41.75000_12.25000/geo>
+    rdf:type schema:GeoCoordinates ;
+    schema:latitude "41.75"^^xsd:decimal ;
+    schema:longitude "12.25"^^xsd:decimal .
+
+<point/grid_41.75000_12.25000>
+    rdf:type ex:WeatherPoint ;
+    rdf:type schema:Place ;
+    rdf:type sosa:FeatureOfInterest ;
+    schema:identifier "grid_41.75000_12.25000"^^xsd:string ;
+    schema:name "Punto de consulta agrupado"^^xsd:string ;
+    schema:geo <point/grid_41.75000_12.25000/geo> ;
+    ex:pointKind "query_grid"^^xsd:string ;
+    ex:sourceFile "forecast_000.json"^^xsd:string ;
+    ex:modelLatitude "41.7575"^^xsd:decimal ;
+    ex:modelLongitude "12.25343"^^xsd:decimal ;
+    ex:retrievedAt "2026-11-17T23:59:36+00:00"^^xsd:dateTime ;
+    prov:wasDerivedFrom <dataset/20261117T235923500587Z/weather_current> ;
+    ex:modelElevationM "0.0"^^xsd:decimal .
+
+<point/grid_41.75000_12.30000/geo>
+    rdf:type schema:GeoCoordinates ;
+    schema:latitude "41.75"^^xsd:decimal ;
+    schema:longitude "12.3"^^xsd:decimal .
+
+<point/grid_41.75000_12.30000>
+    rdf:type ex:WeatherPoint ;
+    rdf:type schema:Place ;
+    rdf:type sosa:FeatureOfInterest ;
+    schema:identifier "grid_41.75000_12.30000"^^xsd:string ;
+    schema:name "Punto de consulta agrupado"^^xsd:string ;
+    schema:geo <point/grid_41.75000_12.30000/geo> ;
+    ex:pointKind "query_grid"^^xsd:string ;
+    ex:sourceFile "forecast_001.json"^^xsd:string ;
+    ex:modelLatitude "41.774734"^^xsd:decimal ;
+    ex:modelLongitude "12.321314"^^xsd:decimal ;
+    ex:retrievedAt "2026-11-17T23:59:37+00:00"^^xsd:dateTime ;
+    prov:wasDerivedFrom <dataset/20261117T235923500587Z/weather_current> ;
+    ex:modelElevationM "2.0"^^xsd:decimal .
+
+<point/grid_41.75000_12.35000/geo>
+    rdf:type schema:GeoCoordinates ;
+    schema:latitude "41.75"^^xsd:decimal ;
+    schema:longitude "12.35"^^xsd:decimal .
+
+<point/grid_41.75000_12.35000>
+    rdf:type ex:WeatherPoint ;
+    rdf:type schema:Place ;
+    rdf:type sosa:FeatureOfInterest ;
+    schema:identifier "grid_41.75000_12.35000"^^xsd:string ;
+    schema:name "Punto de consulta agrupado"^^xsd:string ;
+    schema:geo <point/grid_41.75000_12.35000/geo> ;
+    ex:pointKind "query_grid"^^xsd:string ;
+    ex:sourceFile "forecast_001.json"^^xsd:string ;
+    ex:modelLatitude "41.746307"^^xsd:decimal ;
+    ex:modelLongitude "12.370234"^^xsd:decimal ;
+    ex:retrievedAt "2026-11-17T23:59:37+00:00"^^xsd:dateTime ;
+    prov:wasDerivedFrom <dataset/20261117T235923500587Z/weather_current> ;
+    ex:modelElevationM "7.0"^^xsd:decimal .
+
+<point/grid_41.75000_12.40000/geo>
+    rdf:type schema:GeoCoordinates ;
+    schema:latitude "41.75"^^xsd:decimal ;
+    schema:longitude "12.4"^^xsd:decimal .
+
+<point/grid_41.75000_12.40000>
+    rdf:type ex:WeatherPoint ;
+    rdf:type schema:Place ;
+    rdf:type sosa:FeatureOfInterest ;
+    schema:identifier "grid_41.75000_12.40000"^^xsd:string ;
+    schema:name "Punto de consulta agrupado"^^xsd:string ;
+    schema:geo <point/grid_41.75000_12.40000/geo> ;
+    ex:pointKind "query_grid"^^xsd:string ;
+    ex:sourceFile "forecast_001.json"^^xsd:string ;
+    ex:modelLatitude "41.746307"^^xsd:decimal ;
+    ex:modelLongitude "12.370234"^^xsd:decimal ;
+    ex:retrievedAt "2026-11-17T23:59:37+00:00"^^xsd:dateTime ;
+    prov:wasDerivedFrom <dataset/20261117T235923500587Z/weather_current> ;
+    ex:modelElevationM "79.0"^^xsd:decimal .
+
+<point/grid_41.75000_12.45000/geo>
+    rdf:type schema:GeoCoordinates ;
+    schema:latitude "41.75"^^xsd:decimal ;
+    schema:longitude "12.45"^^xsd:decimal .
+
+<point/grid_41.75000_12.45000>
+    rdf:type ex:WeatherPoint ;
+    rdf:type schema:Place ;
+    rdf:type sosa:FeatureOfInterest ;
+    schema:identifier "grid_41.75000_12.45000"^^xsd:string ;
+    schema:name "Punto de consulta agrupado"^^xsd:string ;
+    schema:geo <point/grid_41.75000_12.45000/geo> ;
+    ex:pointKind "query_grid"^^xsd:string ;
+    ex:sourceFile "forecast_001.json"^^xsd:string ;
+    ex:modelLatitude "41.76347"^^xsd:decimal ;
+    ex:modelLongitude "12.438182"^^xsd:decimal ;
+    ex:retrievedAt "2026-11-17T23:59:37+00:00"^^xsd:dateTime ;
+    prov:wasDerivedFrom <dataset/20261117T235923500587Z/weather_current> ;
+    ex:modelElevationM "21.0"^^xsd:decimal .
+
+<point/grid_41.75000_12.50000/geo>
+    rdf:type schema:GeoCoordinates ;
+    schema:latitude "41.75"^^xsd:decimal ;
+    schema:longitude "12.5"^^xsd:decimal .
+
+<point/grid_41.75000_12.50000>
+    rdf:type ex:WeatherPoint ;
+    rdf:type schema:Place ;
+    rdf:type sosa:FeatureOfInterest ;
+    schema:identifier "grid_41.75000_12.50000"^^xsd:string ;
+    schema:name "Punto de consulta agrupado"^^xsd:string ;
+    schema:geo <point/grid_41.75000_12.50000/geo> ;
+    ex:pointKind "query_grid"^^xsd:string ;
+    ex:sourceFile "forecast_001.json"^^xsd:string ;
+    ex:modelLatitude "41.73501"^^xsd:decimal ;
+    ex:modelLongitude "12.486991"^^xsd:decimal ;
+    ex:retrievedAt "2026-11-17T23:59:37+00:00"^^xsd:dateTime ;
+    prov:wasDerivedFrom <dataset/20261117T235923500587Z/weather_current> ;
+    ex:modelElevationM "85.0"^^xsd:decimal .
+
+<point/grid_41.75000_12.55000/geo>
+    rdf:type schema:GeoCoordinates ;
+    schema:latitude "41.75"^^xsd:decimal ;
+    schema:longitude "12.55"^^xsd:decimal .
+
+<point/grid_41.75000_12.55000>
+    rdf:type ex:WeatherPoint ;
+    rdf:type schema:Place ;
+    rdf:type sosa:FeatureOfInterest ;
+    schema:identifier "grid_41.75000_12.55000"^^xsd:string ;
+    schema:name "Punto de consulta agrupado"^^xsd:string ;
+    schema:geo <point/grid_41.75000_12.55000/geo> ;
+    ex:pointKind "query_grid"^^xsd:string ;
+    ex:sourceFile "forecast_001.json"^^xsd:string ;
+    ex:modelLatitude "41.7521"^^xsd:decimal ;
+    ex:modelLongitude "12.555006"^^xsd:decimal ;
+    ex:retrievedAt "2026-11-17T23:59:37+00:00"^^xsd:dateTime ;
+    prov:wasDerivedFrom <dataset/20261117T235923500587Z/weather_current> ;
+    ex:modelElevationM "114.0"^^xsd:decimal .
+
+<point/grid_41.75000_12.60000/geo>
+    rdf:type schema:GeoCoordinates ;
+    schema:latitude "41.75"^^xsd:decimal ;
+    schema:longitude "12.6"^^xsd:decimal .
+
+<point/grid_41.75000_12.60000>
+    rdf:type ex:WeatherPoint ;
+    rdf:type schema:Place ;
+    rdf:type sosa:FeatureOfInterest ;
+    schema:identifier "grid_41.75000_12.60000"^^xsd:string ;
+    schema:name "Punto de consulta agrupado"^^xsd:string ;
+    schema:geo <point/grid_41.75000_12.60000/geo> ;
+    ex:pointKind "query_grid"^^xsd:string ;
+    ex:sourceFile "forecast_001.json"^^xsd:string ;
+    ex:modelLatitude "41.723606"^^xsd:decimal ;
+    ex:modelLongitude "12.603704"^^xsd:decimal ;
+    ex:retrievedAt "2026-11-17T23:59:37+00:00"^^xsd:dateTime ;
+    prov:wasDerivedFrom <dataset/20261117T235923500587Z/weather_current> ;
+    ex:modelElevationM "162.0"^^xsd:decimal .
+
+<point/grid_41.80000_12.30000/geo>
+    rdf:type schema:GeoCoordinates ;
+    schema:latitude "41.8"^^xsd:decimal ;
+    schema:longitude "12.3"^^xsd:decimal .
+
+<point/grid_41.80000_12.30000>
+    rdf:type ex:WeatherPoint ;
+    rdf:type schema:Place ;
+    rdf:type sosa:FeatureOfInterest ;
+    schema:identifier "grid_41.80000_12.30000"^^xsd:string ;
+    schema:name "Punto de consulta agrupado"^^xsd:string ;
+    schema:geo <point/grid_41.80000_12.30000/geo> ;
+    ex:pointKind "query_grid"^^xsd:string ;
+    ex:sourceFile "forecast_001.json"^^xsd:string ;
+    ex:modelLatitude "41.774734"^^xsd:decimal ;
+    ex:modelLongitude "12.321314"^^xsd:decimal ;
+    ex:retrievedAt "2026-11-17T23:59:37+00:00"^^xsd:dateTime ;
+    prov:wasDerivedFrom <dataset/20261117T235923500587Z/weather_current> ;
+    ex:modelElevationM "1.0"^^xsd:decimal .
+
+<point/grid_41.80000_12.35000/geo>
+    rdf:type schema:GeoCoordinates ;
+    schema:latitude "41.8"^^xsd:decimal ;
+    schema:longitude "12.35"^^xsd:decimal .
+
+<point/grid_41.80000_12.35000>
+    rdf:type ex:WeatherPoint ;
+    rdf:type schema:Place ;
+    rdf:type sosa:FeatureOfInterest ;
+    schema:identifier "grid_41.80000_12.35000"^^xsd:string ;
+    schema:name "Punto de consulta agrupado"^^xsd:string ;
+    schema:geo <point/grid_41.80000_12.35000/geo> ;
+    ex:pointKind "query_grid"^^xsd:string ;
+    ex:sourceFile "forecast_001.json"^^xsd:string ;
+    ex:modelLatitude "41.774734"^^xsd:decimal ;
+    ex:modelLongitude "12.321314"^^xsd:decimal ;
+    ex:retrievedAt "2026-11-17T23:59:37+00:00"^^xsd:dateTime ;
+    prov:wasDerivedFrom <dataset/20261117T235923500587Z/weather_current> ;
+    ex:modelElevationM "8.0"^^xsd:decimal .
+
+<point/grid_41.80000_12.40000/geo>
+    rdf:type schema:GeoCoordinates ;
+    schema:latitude "41.8"^^xsd:decimal ;
+    schema:longitude "12.4"^^xsd:decimal .
+
+<point/grid_41.80000_12.40000>
+    rdf:type ex:WeatherPoint ;
+    rdf:type schema:Place ;
+    rdf:type sosa:FeatureOfInterest ;
+    schema:identifier "grid_41.80000_12.40000"^^xsd:string ;
+    schema:name "Punto de consulta agrupado"^^xsd:string ;
+    schema:geo <point/grid_41.80000_12.40000/geo> ;
+    ex:pointKind "query_grid"^^xsd:string ;
+    ex:sourceFile "forecast_001.json"^^xsd:string ;
+    ex:modelLatitude "41.82075"^^xsd:decimal ;
+    ex:modelLongitude "12.448165"^^xsd:decimal ;
+    ex:retrievedAt "2026-11-17T23:59:37+00:00"^^xsd:dateTime ;
+    prov:wasDerivedFrom <dataset/20261117T235923500587Z/weather_current> ;
+    ex:modelElevationM "7.0"^^xsd:decimal .
+
+<point/grid_41.80000_12.45000/geo>
+    rdf:type schema:GeoCoordinates ;
+    schema:latitude "41.8"^^xsd:decimal ;
+    schema:longitude "12.45"^^xsd:decimal .
+
+<point/grid_41.80000_12.45000>
+    rdf:type ex:WeatherPoint ;
+    rdf:type schema:Place ;
+    rdf:type sosa:FeatureOfInterest ;
+    schema:identifier "grid_41.80000_12.45000"^^xsd:string ;
+    schema:name "Punto de consulta agrupado"^^xsd:string ;
+    schema:geo <point/grid_41.80000_12.45000/geo> ;
+    ex:pointKind "query_grid"^^xsd:string ;
+    ex:sourceFile "forecast_002.json"^^xsd:string ;
+    ex:modelLatitude "41.82075"^^xsd:decimal ;
+    ex:modelLongitude "12.448165"^^xsd:decimal ;
+    ex:retrievedAt "2026-11-17T23:59:38+00:00"^^xsd:dateTime ;
+    prov:wasDerivedFrom <dataset/20261117T235923500587Z/weather_current> ;
+    ex:modelElevationM "51.0"^^xsd:decimal .
+
+<point/grid_41.80000_12.50000/geo>
+    rdf:type schema:GeoCoordinates ;
+    schema:latitude "41.8"^^xsd:decimal ;
+    schema:longitude "12.5"^^xsd:decimal .
+
+<point/grid_41.80000_12.50000>
+    rdf:type ex:WeatherPoint ;
+    rdf:type schema:Place ;
+    rdf:type sosa:FeatureOfInterest ;
+    schema:identifier "grid_41.80000_12.50000"^^xsd:string ;
+    schema:name "Punto de consulta agrupado"^^xsd:string ;
+    schema:geo <point/grid_41.80000_12.50000/geo> ;
+    ex:pointKind "query_grid"^^xsd:string ;
+    ex:sourceFile "forecast_002.json"^^xsd:string ;
+    ex:modelLatitude "41.83788"^^xsd:decimal ;
+    ex:modelLongitude "12.516285"^^xsd:decimal ;
+    ex:retrievedAt "2026-11-17T23:59:38+00:00"^^xsd:dateTime ;
+    prov:wasDerivedFrom <dataset/20261117T235923500587Z/weather_current> ;
+    ex:modelElevationM "47.0"^^xsd:decimal .
+
+<point/grid_41.80000_12.55000/geo>
+    rdf:type schema:GeoCoordinates ;
+    schema:latitude "41.8"^^xsd:decimal ;
+    schema:longitude "12.55"^^xsd:decimal .
+
+<point/grid_41.80000_12.55000>
+    rdf:type ex:WeatherPoint ;
+    rdf:type schema:Place ;
+    rdf:type sosa:FeatureOfInterest ;
+    schema:identifier "grid_41.80000_12.55000"^^xsd:string ;
+    schema:name "Punto de consulta agrupado"^^xsd:string ;
+    schema:geo <point/grid_41.80000_12.55000/geo> ;
+    ex:pointKind "query_grid"^^xsd:string ;
+    ex:sourceFile "forecast_002.json"^^xsd:string ;
+    ex:modelLatitude "41.809364"^^xsd:decimal ;
+    ex:modelLongitude "12.565081"^^xsd:decimal ;
+    ex:retrievedAt "2026-11-17T23:59:38+00:00"^^xsd:dateTime ;
+    prov:wasDerivedFrom <dataset/20261117T235923500587Z/weather_current> ;
+    ex:modelElevationM "77.0"^^xsd:decimal .
+
+<point/grid_41.80000_12.60000/geo>
+    rdf:type schema:GeoCoordinates ;
+    schema:latitude "41.8"^^xsd:decimal ;
+    schema:longitude "12.6"^^xsd:decimal .
+
+<point/grid_41.80000_12.60000>
+    rdf:type ex:WeatherPoint ;
+    rdf:type schema:Place ;
+    rdf:type sosa:FeatureOfInterest ;
+    schema:identifier "grid_41.80000_12.60000"^^xsd:string ;
+    schema:name "Punto de consulta agrupado"^^xsd:string ;
+    schema:geo <point/grid_41.80000_12.60000/geo> ;
+    ex:pointKind "query_grid"^^xsd:string ;
+    ex:sourceFile "forecast_002.json"^^xsd:string ;
+    ex:modelLatitude "41.809364"^^xsd:decimal ;
+    ex:modelLongitude "12.565081"^^xsd:decimal ;
+    ex:retrievedAt "2026-11-17T23:59:38+00:00"^^xsd:dateTime ;
+    prov:wasDerivedFrom <dataset/20261117T235923500587Z/weather_current> ;
+    ex:modelElevationM "123.0"^^xsd:decimal .
+
+<point/grid_41.80000_12.65000/geo>
+    rdf:type schema:GeoCoordinates ;
+    schema:latitude "41.8"^^xsd:decimal ;
+    schema:longitude "12.65"^^xsd:decimal .
+
+<point/grid_41.80000_12.65000>
+    rdf:type ex:WeatherPoint ;
+    rdf:type schema:Place ;
+    rdf:type sosa:FeatureOfInterest ;
+    schema:identifier "grid_41.80000_12.65000"^^xsd:string ;
+    schema:name "Punto de consulta agrupado"^^xsd:string ;
+    schema:geo <point/grid_41.80000_12.65000/geo> ;
+    ex:pointKind "query_grid"^^xsd:string ;
+    ex:sourceFile "forecast_002.json"^^xsd:string ;
+    ex:modelLatitude "41.82642"^^xsd:decimal ;
+    ex:modelLongitude "12.6332655"^^xsd:decimal ;
+    ex:retrievedAt "2026-11-17T23:59:38+00:00"^^xsd:dateTime ;
+    prov:wasDerivedFrom <dataset/20261117T235923500587Z/weather_current> ;
+    ex:modelElevationM "225.0"^^xsd:decimal .
+
+<point/grid_41.85000_12.30000/geo>
+    rdf:type schema:GeoCoordinates ;
+    schema:latitude "41.85"^^xsd:decimal ;
+    schema:longitude "12.3"^^xsd:decimal .
+
+<point/grid_41.85000_12.30000>
+    rdf:type ex:WeatherPoint ;
+    rdf:type schema:Place ;
+    rdf:type sosa:FeatureOfInterest ;
+    schema:identifier "grid_41.85000_12.30000"^^xsd:string ;
+    schema:name "Punto de consulta agrupado"^^xsd:string ;
+    schema:geo <point/grid_41.85000_12.30000/geo> ;
+    ex:pointKind "query_grid"^^xsd:string ;
+    ex:sourceFile "forecast_002.json"^^xsd:string ;
+    ex:modelLatitude "41.86047"^^xsd:decimal ;
+    ex:modelLongitude "12.28219"^^xsd:decimal ;
+    ex:retrievedAt "2026-11-17T23:59:38+00:00"^^xsd:dateTime ;
+    prov:wasDerivedFrom <dataset/20261117T235923500587Z/weather_current> ;
+    ex:modelElevationM "49.0"^^xsd:decimal .
+
+<point/grid_41.85000_12.35000/geo>
+    rdf:type schema:GeoCoordinates ;
+    schema:latitude "41.85"^^xsd:decimal ;
+    schema:longitude "12.35"^^xsd:decimal .
+
+<point/grid_41.85000_12.35000>
+    rdf:type ex:WeatherPoint ;
+    rdf:type schema:Place ;
+    rdf:type sosa:FeatureOfInterest ;
+    schema:identifier "grid_41.85000_12.35000"^^xsd:string ;
+    schema:name "Punto de consulta agrupado"^^xsd:string ;
+    schema:geo <point/grid_41.85000_12.35000/geo> ;
+    ex:pointKind "query_grid"^^xsd:string ;
+    ex:sourceFile "forecast_002.json"^^xsd:string ;
+    ex:modelLatitude "41.832035"^^xsd:decimal ;
+    ex:modelLongitude "12.331205"^^xsd:decimal ;
+    ex:retrievedAt "2026-11-17T23:59:38+00:00"^^xsd:dateTime ;
+    prov:wasDerivedFrom <dataset/20261117T235923500587Z/weather_current> ;
+    ex:modelElevationM "38.0"^^xsd:decimal .
+
+<point/grid_41.85000_12.40000/geo>
+    rdf:type schema:GeoCoordinates ;
+    schema:latitude "41.85"^^xsd:decimal ;
+    schema:longitude "12.4"^^xsd:decimal .
+
+<point/grid_41.85000_12.40000>
+    rdf:type ex:WeatherPoint ;
+    rdf:type schema:Place ;
+    rdf:type sosa:FeatureOfInterest ;
+    schema:identifier "grid_41.85000_12.40000"^^xsd:string ;
+    schema:name "Punto de consulta agrupado"^^xsd:string ;
+    schema:geo <point/grid_41.85000_12.40000/geo> ;
+    ex:pointKind "query_grid"^^xsd:string ;
+    ex:sourceFile "forecast_002.json"^^xsd:string ;
+    ex:modelLatitude "41.849228"^^xsd:decimal ;
+    ex:modelLongitude "12.3992605"^^xsd:decimal ;
+    ex:retrievedAt "2026-11-17T23:59:38+00:00"^^xsd:dateTime ;
+    prov:wasDerivedFrom <dataset/20261117T235923500587Z/weather_current> ;
+    ex:modelElevationM "16.0"^^xsd:decimal .
+
+<point/grid_41.85000_12.45000/geo>
+    rdf:type schema:GeoCoordinates ;
+    schema:latitude "41.85"^^xsd:decimal ;
+    schema:longitude "12.45"^^xsd:decimal .
+
+<point/grid_41.85000_12.45000>
+    rdf:type ex:WeatherPoint ;
+    rdf:type schema:Place ;
+    rdf:type sosa:FeatureOfInterest ;
+    schema:identifier "grid_41.85000_12.45000"^^xsd:string ;
+    schema:name "Punto de consulta agrupado"^^xsd:string ;
+    schema:geo <point/grid_41.85000_12.45000/geo> ;
+    ex:pointKind "query_grid"^^xsd:string ;
+    ex:sourceFile "forecast_002.json"^^xsd:string ;
+    ex:modelLatitude "41.82075"^^xsd:decimal ;
+    ex:modelLongitude "12.448165"^^xsd:decimal ;
+    ex:retrievedAt "2026-11-17T23:59:38+00:00"^^xsd:dateTime ;
+    prov:wasDerivedFrom <dataset/20261117T235923500587Z/weather_current> ;
+    ex:modelElevationM "54.0"^^xsd:decimal .
+
+<point/grid_41.85000_12.50000/geo>
+    rdf:type schema:GeoCoordinates ;
+    schema:latitude "41.85"^^xsd:decimal ;
+    schema:longitude "12.5"^^xsd:decimal .
+
+<point/grid_41.85000_12.50000>
+    rdf:type ex:WeatherPoint ;
+    rdf:type schema:Place ;
+    rdf:type sosa:FeatureOfInterest ;
+    schema:identifier "grid_41.85000_12.50000"^^xsd:string ;
+    schema:name "Punto de consulta agrupado"^^xsd:string ;
+    schema:geo <point/grid_41.85000_12.50000/geo> ;
+    ex:pointKind "query_grid"^^xsd:string ;
+    ex:sourceFile "forecast_002.json"^^xsd:string ;
+    ex:modelLatitude "41.83788"^^xsd:decimal ;
+    ex:modelLongitude "12.516285"^^xsd:decimal ;
+    ex:retrievedAt "2026-11-17T23:59:38+00:00"^^xsd:dateTime ;
+    prov:wasDerivedFrom <dataset/20261117T235923500587Z/weather_current> ;
+    ex:modelElevationM "23.0"^^xsd:decimal .
+
+<point/grid_41.85000_12.55000/geo>
+    rdf:type schema:GeoCoordinates ;
+    schema:latitude "41.85"^^xsd:decimal ;
+    schema:longitude "12.55"^^xsd:decimal .
+
+<point/grid_41.85000_12.55000>
+    rdf:type ex:WeatherPoint ;
+    rdf:type schema:Place ;
+    rdf:type sosa:FeatureOfInterest ;
+    schema:identifier "grid_41.85000_12.55000"^^xsd:string ;
+    schema:name "Punto de consulta agrupado"^^xsd:string ;
+    schema:geo <point/grid_41.85000_12.55000/geo> ;
+    ex:pointKind "query_grid"^^xsd:string ;
+    ex:sourceFile "forecast_003.json"^^xsd:string ;
+    ex:modelLatitude "41.83788"^^xsd:decimal ;
+    ex:modelLongitude "12.516285"^^xsd:decimal ;
+    ex:retrievedAt "2026-11-17T23:59:39+00:00"^^xsd:dateTime ;
+    prov:wasDerivedFrom <dataset/20261117T235923500587Z/weather_current> ;
+    ex:modelElevationM "46.0"^^xsd:decimal .
+
+<point/grid_41.85000_12.60000/geo>
+    rdf:type schema:GeoCoordinates ;
+    schema:latitude "41.85"^^xsd:decimal ;
+    schema:longitude "12.6"^^xsd:decimal .
+
+<point/grid_41.85000_12.60000>
+    rdf:type ex:WeatherPoint ;
+    rdf:type schema:Place ;
+    rdf:type sosa:FeatureOfInterest ;
+    schema:identifier "grid_41.85000_12.60000"^^xsd:string ;
+    schema:name "Punto de consulta agrupado"^^xsd:string ;
+    schema:geo <point/grid_41.85000_12.60000/geo> ;
+    ex:pointKind "query_grid"^^xsd:string ;
+    ex:sourceFile "forecast_003.json"^^xsd:string ;
+    ex:modelLatitude "41.82642"^^xsd:decimal ;
+    ex:modelLongitude "12.6332655"^^xsd:decimal ;
+    ex:retrievedAt "2026-11-17T23:59:39+00:00"^^xsd:dateTime ;
+    prov:wasDerivedFrom <dataset/20261117T235923500587Z/weather_current> ;
+    ex:modelElevationM "74.0"^^xsd:decimal .
+
+<point/grid_41.85000_12.65000/geo>
+    rdf:type schema:GeoCoordinates ;
+    schema:latitude "41.85"^^xsd:decimal ;
+    schema:longitude "12.65"^^xsd:decimal .
+
+<point/grid_41.85000_12.65000>
+    rdf:type ex:WeatherPoint ;
+    rdf:type schema:Place ;
+    rdf:type sosa:FeatureOfInterest ;
+    schema:identifier "grid_41.85000_12.65000"^^xsd:string ;
+    schema:name "Punto de consulta agrupado"^^xsd:string ;
+    schema:geo <point/grid_41.85000_12.65000/geo> ;
+    ex:pointKind "query_grid"^^xsd:string ;
+    ex:sourceFile "forecast_003.json"^^xsd:string ;
+    ex:modelLatitude "41.82642"^^xsd:decimal ;
+    ex:modelLongitude "12.6332655"^^xsd:decimal ;
+    ex:retrievedAt "2026-11-17T23:59:39+00:00"^^xsd:dateTime ;
+    prov:wasDerivedFrom <dataset/20261117T235923500587Z/weather_current> ;
+    ex:modelElevationM "89.0"^^xsd:decimal .
+
+<point/grid_41.85000_12.70000/geo>
+    rdf:type schema:GeoCoordinates ;
+    schema:latitude "41.85"^^xsd:decimal ;
+    schema:longitude "12.7"^^xsd:decimal .
+
+<point/grid_41.85000_12.70000>
+    rdf:type ex:WeatherPoint ;
+    rdf:type schema:Place ;
+    rdf:type sosa:FeatureOfInterest ;
+    schema:identifier "grid_41.85000_12.70000"^^xsd:string ;
+    schema:name "Punto de consulta agrupado"^^xsd:string ;
+    schema:geo <point/grid_41.85000_12.70000/geo> ;
+    ex:pointKind "query_grid"^^xsd:string ;
+    ex:sourceFile "forecast_003.json"^^xsd:string ;
+    ex:modelLatitude "41.87205"^^xsd:decimal ;
+    ex:modelLongitude "12.760445"^^xsd:decimal ;
+    ex:retrievedAt "2026-11-17T23:59:39+00:00"^^xsd:dateTime ;
+    prov:wasDerivedFrom <dataset/20261117T235923500587Z/weather_current> ;
+    ex:modelElevationM "140.0"^^xsd:decimal .
+
+<point/grid_41.90000_12.25000/geo>
+    rdf:type schema:GeoCoordinates ;
+    schema:latitude "41.9"^^xsd:decimal ;
+    schema:longitude "12.25"^^xsd:decimal .
+
+<point/grid_41.90000_12.25000>
+    rdf:type ex:WeatherPoint ;
+    rdf:type schema:Place ;
+    rdf:type sosa:FeatureOfInterest ;
+    schema:identifier "grid_41.90000_12.25000"^^xsd:string ;
+    schema:name "Punto de consulta agrupado"^^xsd:string ;
+    schema:geo <point/grid_41.90000_12.25000/geo> ;
+    ex:pointKind "query_grid"^^xsd:string ;
+    ex:sourceFile "forecast_003.json"^^xsd:string ;
+    ex:modelLatitude "41.91774"^^xsd:decimal ;
+    ex:modelLongitude "12.292068"^^xsd:decimal ;
+    ex:retrievedAt "2026-11-17T23:59:39+00:00"^^xsd:dateTime ;
+    prov:wasDerivedFrom <dataset/20261117T235923500587Z/weather_current> ;
+    ex:modelElevationM "61.0"^^xsd:decimal .
+
+<point/grid_41.90000_12.30000/geo>
+    rdf:type schema:GeoCoordinates ;
+    schema:latitude "41.9"^^xsd:decimal ;
+    schema:longitude "12.3"^^xsd:decimal .
+
+<point/grid_41.90000_12.30000>
+    rdf:type ex:WeatherPoint ;
+    rdf:type schema:Place ;
+    rdf:type sosa:FeatureOfInterest ;
+    schema:identifier "grid_41.90000_12.30000"^^xsd:string ;
+    schema:name "Punto de consulta agrupado"^^xsd:string ;
+    schema:geo <point/grid_41.90000_12.30000/geo> ;
+    ex:pointKind "query_grid"^^xsd:string ;
+    ex:sourceFile "forecast_003.json"^^xsd:string ;
+    ex:modelLatitude "41.91774"^^xsd:decimal ;
+    ex:modelLongitude "12.292068"^^xsd:decimal ;
+    ex:retrievedAt "2026-11-17T23:59:39+00:00"^^xsd:dateTime ;
+    prov:wasDerivedFrom <dataset/20261117T235923500587Z/weather_current> ;
+    ex:modelElevationM "56.0"^^xsd:decimal .
+
+<point/grid_41.90000_12.35000/geo>
+    rdf:type schema:GeoCoordinates ;
+    schema:latitude "41.9"^^xsd:decimal ;
+    schema:longitude "12.35"^^xsd:decimal .
+
+<point/grid_41.90000_12.35000>
+    rdf:type ex:WeatherPoint ;
+    rdf:type schema:Place ;
+    rdf:type sosa:FeatureOfInterest ;
+    schema:identifier "grid_41.90000_12.35000"^^xsd:string ;
+    schema:name "Punto de consulta agrupado"^^xsd:string ;
+    schema:geo <point/grid_41.90000_12.35000/geo> ;
+    ex:pointKind "query_grid"^^xsd:string ;
+    ex:sourceFile "forecast_003.json"^^xsd:string ;
+    ex:modelLatitude "41.934967"^^xsd:decimal ;
+    ex:modelLongitude "12.360227"^^xsd:decimal ;
+    ex:retrievedAt "2026-11-17T23:59:39+00:00"^^xsd:dateTime ;
+    prov:wasDerivedFrom <dataset/20261117T235923500587Z/weather_current> ;
+    ex:modelElevationM "39.0"^^xsd:decimal .
+
+<point/grid_41.90000_12.40000/geo>
+    rdf:type schema:GeoCoordinates ;
+    schema:latitude "41.9"^^xsd:decimal ;
+    schema:longitude "12.4"^^xsd:decimal .
+
+<point/grid_41.90000_12.40000>
+    rdf:type ex:WeatherPoint ;
+    rdf:type schema:Place ;
+    rdf:type sosa:FeatureOfInterest ;
+    schema:identifier "grid_41.90000_12.40000"^^xsd:string ;
+    schema:name "Punto de consulta agrupado"^^xsd:string ;
+    schema:geo <point/grid_41.90000_12.40000/geo> ;
+    ex:pointKind "query_grid"^^xsd:string ;
+    ex:sourceFile "forecast_003.json"^^xsd:string ;
+    ex:modelLatitude "41.90648"^^xsd:decimal ;
+    ex:modelLongitude "12.40923"^^xsd:decimal ;
+    ex:retrievedAt "2026-11-17T23:59:39+00:00"^^xsd:dateTime ;
+    prov:wasDerivedFrom <dataset/20261117T235923500587Z/weather_current> ;
+    ex:modelElevationM "78.0"^^xsd:decimal .
+
+<point/grid_41.90000_12.45000/geo>
+    rdf:type schema:GeoCoordinates ;
+    schema:latitude "41.9"^^xsd:decimal ;
+    schema:longitude "12.45"^^xsd:decimal .
+
+<point/grid_41.90000_12.45000>
+    rdf:type ex:WeatherPoint ;
+    rdf:type schema:Place ;
+    rdf:type sosa:FeatureOfInterest ;
+    schema:identifier "grid_41.90000_12.45000"^^xsd:string ;
+    schema:name "Punto de consulta agrupado"^^xsd:string ;
+    schema:geo <point/grid_41.90000_12.45000/geo> ;
+    ex:pointKind "query_grid"^^xsd:string ;
+    ex:sourceFile "forecast_003.json"^^xsd:string ;
+    ex:modelLatitude "41.90648"^^xsd:decimal ;
+    ex:modelLongitude "12.40923"^^xsd:decimal ;
+    ex:retrievedAt "2026-11-17T23:59:39+00:00"^^xsd:dateTime ;
+    prov:wasDerivedFrom <dataset/20261117T235923500587Z/weather_current> ;
+    ex:modelElevationM "55.0"^^xsd:decimal .
+
+<point/grid_41.90000_12.50000/geo>
+    rdf:type schema:GeoCoordinates ;
+    schema:latitude "41.9"^^xsd:decimal ;
+    schema:longitude "12.5"^^xsd:decimal .
+
+<point/grid_41.90000_12.50000>
+    rdf:type ex:WeatherPoint ;
+    rdf:type schema:Place ;
+    rdf:type sosa:FeatureOfInterest ;
+    schema:identifier "grid_41.90000_12.50000"^^xsd:string ;
+    schema:name "Punto de consulta agrupado"^^xsd:string ;
+    schema:geo <point/grid_41.90000_12.50000/geo> ;
+    ex:pointKind "query_grid"^^xsd:string ;
+    ex:sourceFile "forecast_003.json"^^xsd:string ;
+    ex:modelLatitude "41.895107"^^xsd:decimal ;
+    ex:modelLongitude "12.526347"^^xsd:decimal ;
+    ex:retrievedAt "2026-11-17T23:59:39+00:00"^^xsd:dateTime ;
+    prov:wasDerivedFrom <dataset/20261117T235923500587Z/weather_current> ;
+    ex:modelElevationM "58.0"^^xsd:decimal .
+
+<point/grid_41.90000_12.55000/geo>
+    rdf:type schema:GeoCoordinates ;
+    schema:latitude "41.9"^^xsd:decimal ;
+    schema:longitude "12.55"^^xsd:decimal .
+
+<point/grid_41.90000_12.55000>
+    rdf:type ex:WeatherPoint ;
+    rdf:type schema:Place ;
+    rdf:type sosa:FeatureOfInterest ;
+    schema:identifier "grid_41.90000_12.55000"^^xsd:string ;
+    schema:name "Punto de consulta agrupado"^^xsd:string ;
+    schema:geo <point/grid_41.90000_12.55000/geo> ;
+    ex:pointKind "query_grid"^^xsd:string ;
+    ex:sourceFile "forecast_004.json"^^xsd:string ;
+    ex:modelLatitude "41.895107"^^xsd:decimal ;
+    ex:modelLongitude "12.526347"^^xsd:decimal ;
+    ex:retrievedAt "2026-11-17T23:59:40+00:00"^^xsd:dateTime ;
+    prov:wasDerivedFrom <dataset/20261117T235923500587Z/weather_current> ;
+    ex:modelElevationM "40.0"^^xsd:decimal .
+
+<point/grid_41.90000_12.60000/geo>
+    rdf:type schema:GeoCoordinates ;
+    schema:latitude "41.9"^^xsd:decimal ;
+    schema:longitude "12.6"^^xsd:decimal .
+
+<point/grid_41.90000_12.60000>
+    rdf:type ex:WeatherPoint ;
+    rdf:type schema:Place ;
+    rdf:type sosa:FeatureOfInterest ;
+    schema:identifier "grid_41.90000_12.60000"^^xsd:string ;
+    schema:name "Punto de consulta agrupado"^^xsd:string ;
+    schema:geo <point/grid_41.90000_12.60000/geo> ;
+    ex:pointKind "query_grid"^^xsd:string ;
+    ex:sourceFile "forecast_004.json"^^xsd:string ;
+    ex:modelLatitude "41.912197"^^xsd:decimal ;
+    ex:modelLongitude "12.594639"^^xsd:decimal ;
+    ex:retrievedAt "2026-11-17T23:59:40+00:00"^^xsd:dateTime ;
+    prov:wasDerivedFrom <dataset/20261117T235923500587Z/weather_current> ;
+    ex:modelElevationM "35.0"^^xsd:decimal .
+
+<point/grid_41.90000_12.65000/geo>
+    rdf:type schema:GeoCoordinates ;
+    schema:latitude "41.9"^^xsd:decimal ;
+    schema:longitude "12.65"^^xsd:decimal .
+
+<point/grid_41.90000_12.65000>
+    rdf:type ex:WeatherPoint ;
+    rdf:type schema:Place ;
+    rdf:type sosa:FeatureOfInterest ;
+    schema:identifier "grid_41.90000_12.65000"^^xsd:string ;
+    schema:name "Punto de consulta agrupado"^^xsd:string ;
+    schema:geo <point/grid_41.90000_12.65000/geo> ;
+    ex:pointKind "query_grid"^^xsd:string ;
+    ex:sourceFile "forecast_004.json"^^xsd:string ;
+    ex:modelLatitude "41.883636"^^xsd:decimal ;
+    ex:modelLongitude "12.643419"^^xsd:decimal ;
+    ex:retrievedAt "2026-11-17T23:59:40+00:00"^^xsd:dateTime ;
+    prov:wasDerivedFrom <dataset/20261117T235923500587Z/weather_current> ;
+    ex:modelElevationM "42.0"^^xsd:decimal .
+
+<point/grid_41.90000_12.70000/geo>
+    rdf:type schema:GeoCoordinates ;
+    schema:latitude "41.9"^^xsd:decimal ;
+    schema:longitude "12.7"^^xsd:decimal .
+
+<point/grid_41.90000_12.70000>
+    rdf:type ex:WeatherPoint ;
+    rdf:type schema:Place ;
+    rdf:type sosa:FeatureOfInterest ;
+    schema:identifier "grid_41.90000_12.70000"^^xsd:string ;
+    schema:name "Punto de consulta agrupado"^^xsd:string ;
+    schema:geo <point/grid_41.90000_12.70000/geo> ;
+    ex:pointKind "query_grid"^^xsd:string ;
+    ex:sourceFile "forecast_004.json"^^xsd:string ;
+    ex:modelLatitude "41.90065"^^xsd:decimal ;
+    ex:modelLongitude "12.711776"^^xsd:decimal ;
+    ex:retrievedAt "2026-11-17T23:59:40+00:00"^^xsd:dateTime ;
+    prov:wasDerivedFrom <dataset/20261117T235923500587Z/weather_current> ;
+    ex:modelElevationM "77.0"^^xsd:decimal .
+
+<point/grid_41.90000_12.75000/geo>
+    rdf:type schema:GeoCoordinates ;
+    schema:latitude "41.9"^^xsd:decimal ;
+    schema:longitude "12.75"^^xsd:decimal .
+
+<point/grid_41.90000_12.75000>
+    rdf:type ex:WeatherPoint ;
+    rdf:type schema:Place ;
+    rdf:type sosa:FeatureOfInterest ;
+    schema:identifier "grid_41.90000_12.75000"^^xsd:string ;
+    schema:name "Punto de consulta agrupado"^^xsd:string ;
+    schema:geo <point/grid_41.90000_12.75000/geo> ;
+    ex:pointKind "query_grid"^^xsd:string ;
+    ex:sourceFile "forecast_004.json"^^xsd:string ;
+    ex:modelLatitude "41.90065"^^xsd:decimal ;
+    ex:modelLongitude "12.711776"^^xsd:decimal ;
+    ex:retrievedAt "2026-11-17T23:59:40+00:00"^^xsd:dateTime ;
+    prov:wasDerivedFrom <dataset/20261117T235923500587Z/weather_current> ;
+    ex:modelElevationM "113.0"^^xsd:decimal .
+
+<point/grid_41.90000_12.80000/geo>
+    rdf:type schema:GeoCoordinates ;
+    schema:latitude "41.9"^^xsd:decimal ;
+    schema:longitude "12.8"^^xsd:decimal .
+
+<point/grid_41.90000_12.80000>
+    rdf:type ex:WeatherPoint ;
+    rdf:type schema:Place ;
+    rdf:type sosa:FeatureOfInterest ;
+    schema:identifier "grid_41.90000_12.80000"^^xsd:string ;
+    schema:name "Punto de consulta agrupado"^^xsd:string ;
+    schema:geo <point/grid_41.90000_12.80000/geo> ;
+    ex:pointKind "query_grid"^^xsd:string ;
+    ex:sourceFile "forecast_004.json"^^xsd:string ;
+    ex:modelLatitude "41.87205"^^xsd:decimal ;
+    ex:modelLongitude "12.760445"^^xsd:decimal ;
+    ex:retrievedAt "2026-11-17T23:59:40+00:00"^^xsd:dateTime ;
+    prov:wasDerivedFrom <dataset/20261117T235923500587Z/weather_current> ;
+    ex:modelElevationM "146.0"^^xsd:decimal .
+
+<point/grid_41.95000_12.30000/geo>
+    rdf:type schema:GeoCoordinates ;
+    schema:latitude "41.95"^^xsd:decimal ;
+    schema:longitude "12.3"^^xsd:decimal .
+
+<point/grid_41.95000_12.30000>
+    rdf:type ex:WeatherPoint ;
+    rdf:type schema:Place ;
+    rdf:type sosa:FeatureOfInterest ;
+    schema:identifier "grid_41.95000_12.30000"^^xsd:string ;
+    schema:name "Punto de consulta agrupado"^^xsd:string ;
+    schema:geo <point/grid_41.95000_12.30000/geo> ;
+    ex:pointKind "query_grid"^^xsd:string ;
+    ex:sourceFile "forecast_004.json"^^xsd:string ;
+    ex:modelLatitude "41.91774"^^xsd:decimal ;
+    ex:modelLongitude "12.292068"^^xsd:decimal ;
+    ex:retrievedAt "2026-11-17T23:59:40+00:00"^^xsd:dateTime ;
+    prov:wasDerivedFrom <dataset/20261117T235923500587Z/weather_current> ;
+    ex:modelElevationM "28.0"^^xsd:decimal .
+
+<point/grid_41.95000_12.35000/geo>
+    rdf:type schema:GeoCoordinates ;
+    schema:latitude "41.95"^^xsd:decimal ;
+    schema:longitude "12.35"^^xsd:decimal .
+
+<point/grid_41.95000_12.35000>
+    rdf:type ex:WeatherPoint ;
+    rdf:type schema:Place ;
+    rdf:type sosa:FeatureOfInterest ;
+    schema:identifier "grid_41.95000_12.35000"^^xsd:string ;
+    schema:name "Punto de consulta agrupado"^^xsd:string ;
+    schema:geo <point/grid_41.95000_12.35000/geo> ;
+    ex:pointKind "query_grid"^^xsd:string ;
+    ex:sourceFile "forecast_004.json"^^xsd:string ;
+    ex:modelLatitude "41.934967"^^xsd:decimal ;
+    ex:modelLongitude "12.360227"^^xsd:decimal ;
+    ex:retrievedAt "2026-11-17T23:59:40+00:00"^^xsd:dateTime ;
+    prov:wasDerivedFrom <dataset/20261117T235923500587Z/weather_current> ;
+    ex:modelElevationM "78.0"^^xsd:decimal .
+
+<point/grid_41.95000_12.40000/geo>
+    rdf:type schema:GeoCoordinates ;
+    schema:latitude "41.95"^^xsd:decimal ;
+    schema:longitude "12.4"^^xsd:decimal .
+
+<point/grid_41.95000_12.40000>
+    rdf:type ex:WeatherPoint ;
+    rdf:type schema:Place ;
+    rdf:type sosa:FeatureOfInterest ;
+    schema:identifier "grid_41.95000_12.40000"^^xsd:string ;
+    schema:name "Punto de consulta agrupado"^^xsd:string ;
+    schema:geo <point/grid_41.95000_12.40000/geo> ;
+    ex:pointKind "query_grid"^^xsd:string ;
+    ex:sourceFile "forecast_004.json"^^xsd:string ;
+    ex:modelLatitude "41.934967"^^xsd:decimal ;
+    ex:modelLongitude "12.360227"^^xsd:decimal ;
+    ex:retrievedAt "2026-11-17T23:59:40+00:00"^^xsd:dateTime ;
+    prov:wasDerivedFrom <dataset/20261117T235923500587Z/weather_current> ;
+    ex:modelElevationM "110.0"^^xsd:decimal .
+
+<point/grid_41.95000_12.45000/geo>
+    rdf:type schema:GeoCoordinates ;
+    schema:latitude "41.95"^^xsd:decimal ;
+    schema:longitude "12.45"^^xsd:decimal .
+
+<point/grid_41.95000_12.45000>
+    rdf:type ex:WeatherPoint ;
+    rdf:type schema:Place ;
+    rdf:type sosa:FeatureOfInterest ;
+    schema:identifier "grid_41.95000_12.45000"^^xsd:string ;
+    schema:name "Punto de consulta agrupado"^^xsd:string ;
+    schema:geo <point/grid_41.95000_12.45000/geo> ;
+    ex:pointKind "query_grid"^^xsd:string ;
+    ex:sourceFile "forecast_004.json"^^xsd:string ;
+    ex:modelLatitude "41.923637"^^xsd:decimal ;
+    ex:modelLongitude "12.477454"^^xsd:decimal ;
+    ex:retrievedAt "2026-11-17T23:59:40+00:00"^^xsd:dateTime ;
+    prov:wasDerivedFrom <dataset/20261117T235923500587Z/weather_current> ;
+    ex:modelElevationM "89.0"^^xsd:decimal .
+
+<point/grid_41.95000_12.50000/geo>
+    rdf:type schema:GeoCoordinates ;
+    schema:latitude "41.95"^^xsd:decimal ;
+    schema:longitude "12.5"^^xsd:decimal .
+
+<point/grid_41.95000_12.50000>
+    rdf:type ex:WeatherPoint ;
+    rdf:type schema:Place ;
+    rdf:type sosa:FeatureOfInterest ;
+    schema:identifier "grid_41.95000_12.50000"^^xsd:string ;
+    schema:name "Punto de consulta agrupado"^^xsd:string ;
+    schema:geo <point/grid_41.95000_12.50000/geo> ;
+    ex:pointKind "query_grid"^^xsd:string ;
+    ex:sourceFile "forecast_005.json"^^xsd:string ;
+    ex:modelLatitude "41.923637"^^xsd:decimal ;
+    ex:modelLongitude "12.477454"^^xsd:decimal ;
+    ex:retrievedAt "2026-11-17T23:59:42+00:00"^^xsd:dateTime ;
+    prov:wasDerivedFrom <dataset/20261117T235923500587Z/weather_current> ;
+    ex:modelElevationM "17.0"^^xsd:decimal .
+
+<point/grid_41.95000_12.55000/geo>
+    rdf:type schema:GeoCoordinates ;
+    schema:latitude "41.95"^^xsd:decimal ;
+    schema:longitude "12.55"^^xsd:decimal .
+
+<point/grid_41.95000_12.55000>
+    rdf:type ex:WeatherPoint ;
+    rdf:type schema:Place ;
+    rdf:type sosa:FeatureOfInterest ;
+    schema:identifier "grid_41.95000_12.55000"^^xsd:string ;
+    schema:name "Punto de consulta agrupado"^^xsd:string ;
+    schema:geo <point/grid_41.95000_12.55000/geo> ;
+    ex:pointKind "query_grid"^^xsd:string ;
+    ex:sourceFile "forecast_005.json"^^xsd:string ;
+    ex:modelLatitude "41.96938"^^xsd:decimal ;
+    ex:modelLongitude "12.604779"^^xsd:decimal ;
+    ex:retrievedAt "2026-11-17T23:59:42+00:00"^^xsd:dateTime ;
+    prov:wasDerivedFrom <dataset/20261117T235923500587Z/weather_current> ;
+    ex:modelElevationM "52.0"^^xsd:decimal .
+
+<point/grid_41.95000_12.60000/geo>
+    rdf:type schema:GeoCoordinates ;
+    schema:latitude "41.95"^^xsd:decimal ;
+    schema:longitude "12.6"^^xsd:decimal .
+
+<point/grid_41.95000_12.60000>
+    rdf:type ex:WeatherPoint ;
+    rdf:type schema:Place ;
+    rdf:type sosa:FeatureOfInterest ;
+    schema:identifier "grid_41.95000_12.60000"^^xsd:string ;
+    schema:name "Punto de consulta agrupado"^^xsd:string ;
+    schema:geo <point/grid_41.95000_12.60000/geo> ;
+    ex:pointKind "query_grid"^^xsd:string ;
+    ex:sourceFile "forecast_005.json"^^xsd:string ;
+    ex:modelLatitude "41.96938"^^xsd:decimal ;
+    ex:modelLongitude "12.604779"^^xsd:decimal ;
+    ex:retrievedAt "2026-11-17T23:59:42+00:00"^^xsd:dateTime ;
+    prov:wasDerivedFrom <dataset/20261117T235923500587Z/weather_current> ;
+    ex:modelElevationM "47.0"^^xsd:decimal .
+
+<point/grid_41.95000_12.65000/geo>
+    rdf:type schema:GeoCoordinates ;
+    schema:latitude "41.95"^^xsd:decimal ;
+    schema:longitude "12.65"^^xsd:decimal .
+
+<point/grid_41.95000_12.65000>
+    rdf:type ex:WeatherPoint ;
+    rdf:type schema:Place ;
+    rdf:type sosa:FeatureOfInterest ;
+    schema:identifier "grid_41.95000_12.65000"^^xsd:string ;
+    schema:name "Punto de consulta agrupado"^^xsd:string ;
+    schema:geo <point/grid_41.95000_12.65000/geo> ;
+    ex:pointKind "query_grid"^^xsd:string ;
+    ex:sourceFile "forecast_005.json"^^xsd:string ;
+    ex:modelLatitude "41.96938"^^xsd:decimal ;
+    ex:modelLongitude "12.604779"^^xsd:decimal ;
+    ex:retrievedAt "2026-11-17T23:59:42+00:00"^^xsd:dateTime ;
+    prov:wasDerivedFrom <dataset/20261117T235923500587Z/weather_current> ;
+    ex:modelElevationM "94.0"^^xsd:decimal .
+
+<point/grid_41.95000_12.75000/geo>
+    rdf:type schema:GeoCoordinates ;
+    schema:latitude "41.95"^^xsd:decimal ;
+    schema:longitude "12.75"^^xsd:decimal .
+
+<point/grid_41.95000_12.75000>
+    rdf:type ex:WeatherPoint ;
+    rdf:type schema:Place ;
+    rdf:type sosa:FeatureOfInterest ;
+    schema:identifier "grid_41.95000_12.75000"^^xsd:string ;
+    schema:name "Punto de consulta agrupado"^^xsd:string ;
+    schema:geo <point/grid_41.95000_12.75000/geo> ;
+    ex:pointKind "query_grid"^^xsd:string ;
+    ex:sourceFile "forecast_005.json"^^xsd:string ;
+    ex:modelLatitude "41.957813"^^xsd:decimal ;
+    ex:modelLongitude "12.722008"^^xsd:decimal ;
+    ex:retrievedAt "2026-11-17T23:59:42+00:00"^^xsd:dateTime ;
+    prov:wasDerivedFrom <dataset/20261117T235923500587Z/weather_current> ;
+    ex:modelElevationM "37.0"^^xsd:decimal .
+
+<point/grid_42.00000_12.25000/geo>
+    rdf:type schema:GeoCoordinates ;
+    schema:latitude "42.0"^^xsd:decimal ;
+    schema:longitude "12.25"^^xsd:decimal .
+
+<point/grid_42.00000_12.25000>
+    rdf:type ex:WeatherPoint ;
+    rdf:type schema:Place ;
+    rdf:type sosa:FeatureOfInterest ;
+    schema:identifier "grid_42.00000_12.25000"^^xsd:string ;
+    schema:name "Punto de consulta agrupado"^^xsd:string ;
+    schema:geo <point/grid_42.00000_12.25000/geo> ;
+    ex:pointKind "query_grid"^^xsd:string ;
+    ex:sourceFile "forecast_005.json"^^xsd:string ;
+    ex:modelLatitude "42.003426"^^xsd:decimal ;
+    ex:modelLongitude "12.252817"^^xsd:decimal ;
+    ex:retrievedAt "2026-11-17T23:59:42+00:00"^^xsd:dateTime ;
+    prov:wasDerivedFrom <dataset/20261117T235923500587Z/weather_current> ;
+    ex:modelElevationM "124.0"^^xsd:decimal .
+
+<point/grid_42.00000_12.30000/geo>
+    rdf:type schema:GeoCoordinates ;
+    schema:latitude "42.0"^^xsd:decimal ;
+    schema:longitude "12.3"^^xsd:decimal .
+
+<point/grid_42.00000_12.30000>
+    rdf:type ex:WeatherPoint ;
+    rdf:type schema:Place ;
+    rdf:type sosa:FeatureOfInterest ;
+    schema:identifier "grid_42.00000_12.30000"^^xsd:string ;
+    schema:name "Punto de consulta agrupado"^^xsd:string ;
+    schema:geo <point/grid_42.00000_12.30000/geo> ;
+    ex:pointKind "query_grid"^^xsd:string ;
+    ex:sourceFile "forecast_005.json"^^xsd:string ;
+    ex:modelLatitude "42.020687"^^xsd:decimal ;
+    ex:modelLongitude "12.32108"^^xsd:decimal ;
+    ex:retrievedAt "2026-11-17T23:59:42+00:00"^^xsd:dateTime ;
+    prov:wasDerivedFrom <dataset/20261117T235923500587Z/weather_current> ;
+    ex:modelElevationM "49.0"^^xsd:decimal .
+
+<point/grid_42.00000_12.35000/geo>
+    rdf:type schema:GeoCoordinates ;
+    schema:latitude "42.0"^^xsd:decimal ;
+    schema:longitude "12.35"^^xsd:decimal .
+
+<point/grid_42.00000_12.35000>
+    rdf:type ex:WeatherPoint ;
+    rdf:type schema:Place ;
+    rdf:type sosa:FeatureOfInterest ;
+    schema:identifier "grid_42.00000_12.35000"^^xsd:string ;
+    schema:name "Punto de consulta agrupado"^^xsd:string ;
+    schema:geo <point/grid_42.00000_12.35000/geo> ;
+    ex:pointKind "query_grid"^^xsd:string ;
+    ex:sourceFile "forecast_005.json"^^xsd:string ;
+    ex:modelLatitude "41.992184"^^xsd:decimal ;
+    ex:modelLongitude "12.370184"^^xsd:decimal ;
+    ex:retrievedAt "2026-11-17T23:59:42+00:00"^^xsd:dateTime ;
+    prov:wasDerivedFrom <dataset/20261117T235923500587Z/weather_current> ;
+    ex:modelElevationM "135.0"^^xsd:decimal .
+
+<point/grid_42.00000_12.40000/geo>
+    rdf:type schema:GeoCoordinates ;
+    schema:latitude "42.0"^^xsd:decimal ;
+    schema:longitude "12.4"^^xsd:decimal .
+
+<point/grid_42.00000_12.40000>
+    rdf:type ex:WeatherPoint ;
+    rdf:type schema:Place ;
+    rdf:type sosa:FeatureOfInterest ;
+    schema:identifier "grid_42.00000_12.40000"^^xsd:string ;
+    schema:name "Punto de consulta agrupado"^^xsd:string ;
+    schema:geo <point/grid_42.00000_12.40000/geo> ;
+    ex:pointKind "query_grid"^^xsd:string ;
+    ex:sourceFile "forecast_005.json"^^xsd:string ;
+    ex:modelLatitude "41.992184"^^xsd:decimal ;
+    ex:modelLongitude "12.370184"^^xsd:decimal ;
+    ex:retrievedAt "2026-11-17T23:59:42+00:00"^^xsd:dateTime ;
+    prov:wasDerivedFrom <dataset/20261117T235923500587Z/weather_current> ;
+    ex:modelElevationM "118.0"^^xsd:decimal .
+
+<point/grid_42.00000_12.45000/geo>
+    rdf:type schema:GeoCoordinates ;
+    schema:latitude "42.0"^^xsd:decimal ;
+    schema:longitude "12.45"^^xsd:decimal .
+
+<point/grid_42.00000_12.45000>
+    rdf:type ex:WeatherPoint ;
+    rdf:type schema:Place ;
+    rdf:type sosa:FeatureOfInterest ;
+    schema:identifier "grid_42.00000_12.45000"^^xsd:string ;
+    schema:name "Punto de consulta agrupado"^^xsd:string ;
+    schema:geo <point/grid_42.00000_12.45000/geo> ;
+    ex:pointKind "query_grid"^^xsd:string ;
+    ex:sourceFile "forecast_005.json"^^xsd:string ;
+    ex:modelLatitude "42.009377"^^xsd:decimal ;
+    ex:modelLongitude "12.438514"^^xsd:decimal ;
+    ex:retrievedAt "2026-11-17T23:59:42+00:00"^^xsd:dateTime ;
+    prov:wasDerivedFrom <dataset/20261117T235923500587Z/weather_current> ;
+    ex:modelElevationM "35.0"^^xsd:decimal .
+
+<point/grid_42.00000_12.50000/geo>
+    rdf:type schema:GeoCoordinates ;
+    schema:latitude "42.0"^^xsd:decimal ;
+    schema:longitude "12.5"^^xsd:decimal .
+
+<point/grid_42.00000_12.50000>
+    rdf:type ex:WeatherPoint ;
+    rdf:type schema:Place ;
+    rdf:type sosa:FeatureOfInterest ;
+    schema:identifier "grid_42.00000_12.50000"^^xsd:string ;
+    schema:name "Punto de consulta agrupado"^^xsd:string ;
+    schema:geo <point/grid_42.00000_12.50000/geo> ;
+    ex:pointKind "query_grid"^^xsd:string ;
+    ex:sourceFile "forecast_006.json"^^xsd:string ;
+    ex:modelLatitude "41.980835"^^xsd:decimal ;
+    ex:modelLongitude "12.487504"^^xsd:decimal ;
+    ex:retrievedAt "2026-11-17T23:59:43+00:00"^^xsd:dateTime ;
+    prov:wasDerivedFrom <dataset/20261117T235923500587Z/weather_current> ;
+    ex:modelElevationM "18.0"^^xsd:decimal .
+
+<point/grid_42.00000_12.55000/geo>
+    rdf:type schema:GeoCoordinates ;
+    schema:latitude "42.0"^^xsd:decimal ;
+    schema:longitude "12.55"^^xsd:decimal .
+
+<point/grid_42.00000_12.55000>
+    rdf:type ex:WeatherPoint ;
+    rdf:type schema:Place ;
+    rdf:type sosa:FeatureOfInterest ;
+    schema:identifier "grid_42.00000_12.55000"^^xsd:string ;
+    schema:name "Punto de consulta agrupado"^^xsd:string ;
+    schema:geo <point/grid_42.00000_12.55000/geo> ;
+    ex:pointKind "query_grid"^^xsd:string ;
+    ex:sourceFile "forecast_006.json"^^xsd:string ;
+    ex:modelLatitude "41.99796"^^xsd:decimal ;
+    ex:modelLongitude "12.555901"^^xsd:decimal ;
+    ex:retrievedAt "2026-11-17T23:59:43+00:00"^^xsd:dateTime ;
+    prov:wasDerivedFrom <dataset/20261117T235923500587Z/weather_current> ;
+    ex:modelElevationM "54.0"^^xsd:decimal .
+
+<point/grid_42.05000_12.30000/geo>
+    rdf:type schema:GeoCoordinates ;
+    schema:latitude "42.05"^^xsd:decimal ;
+    schema:longitude "12.3"^^xsd:decimal .
+
+<point/grid_42.05000_12.30000>
+    rdf:type ex:WeatherPoint ;
+    rdf:type schema:Place ;
+    rdf:type sosa:FeatureOfInterest ;
+    schema:identifier "grid_42.05000_12.30000"^^xsd:string ;
+    schema:name "Punto de consulta agrupado"^^xsd:string ;
+    schema:geo <point/grid_42.05000_12.30000/geo> ;
+    ex:pointKind "query_grid"^^xsd:string ;
+    ex:sourceFile "forecast_006.json"^^xsd:string ;
+    ex:modelLatitude "42.020687"^^xsd:decimal ;
+    ex:modelLongitude "12.32108"^^xsd:decimal ;
+    ex:retrievedAt "2026-11-17T23:59:43+00:00"^^xsd:dateTime ;
+    prov:wasDerivedFrom <dataset/20261117T235923500587Z/weather_current> ;
+    ex:modelElevationM "155.0"^^xsd:decimal .
+
+<point/grid_42.05000_12.35000/geo>
+    rdf:type schema:GeoCoordinates ;
+    schema:latitude "42.05"^^xsd:decimal ;
+    schema:longitude "12.35"^^xsd:decimal .
+
+<point/grid_42.05000_12.35000>
+    rdf:type ex:WeatherPoint ;
+    rdf:type schema:Place ;
+    rdf:type sosa:FeatureOfInterest ;
+    schema:identifier "grid_42.05000_12.35000"^^xsd:string ;
+    schema:name "Punto de consulta agrupado"^^xsd:string ;
+    schema:geo <point/grid_42.05000_12.35000/geo> ;
+    ex:pointKind "query_grid"^^xsd:string ;
+    ex:sourceFile "forecast_006.json"^^xsd:string ;
+    ex:modelLatitude "42.077873"^^xsd:decimal ;
+    ex:modelLongitude "12.331025"^^xsd:decimal ;
+    ex:retrievedAt "2026-11-17T23:59:43+00:00"^^xsd:dateTime ;
+    prov:wasDerivedFrom <dataset/20261117T235923500587Z/weather_current> ;
+    ex:modelElevationM "146.0"^^xsd:decimal .
+
+<point/grid_42.05000_12.40000/geo>
+    rdf:type schema:GeoCoordinates ;
+    schema:latitude "42.05"^^xsd:decimal ;
+    schema:longitude "12.4"^^xsd:decimal .
+
+<point/grid_42.05000_12.40000>
+    rdf:type ex:WeatherPoint ;
+    rdf:type schema:Place ;
+    rdf:type sosa:FeatureOfInterest ;
+    schema:identifier "grid_42.05000_12.40000"^^xsd:string ;
+    schema:name "Punto de consulta agrupado"^^xsd:string ;
+    schema:geo <point/grid_42.05000_12.40000/geo> ;
+    ex:pointKind "query_grid"^^xsd:string ;
+    ex:sourceFile "forecast_006.json"^^xsd:string ;
+    ex:modelLatitude "42.066547"^^xsd:decimal ;
+    ex:modelLongitude "12.44855"^^xsd:decimal ;
+    ex:retrievedAt "2026-11-17T23:59:43+00:00"^^xsd:dateTime ;
+    prov:wasDerivedFrom <dataset/20261117T235923500587Z/weather_current> ;
+    ex:modelElevationM "127.0"^^xsd:decimal .
+
+<point/grid_42.05000_12.45000/geo>
+    rdf:type schema:GeoCoordinates ;
+    schema:latitude "42.05"^^xsd:decimal ;
+    schema:longitude "12.45"^^xsd:decimal .
+
+<point/grid_42.05000_12.45000>
+    rdf:type ex:WeatherPoint ;
+    rdf:type schema:Place ;
+    rdf:type sosa:FeatureOfInterest ;
+    schema:identifier "grid_42.05000_12.45000"^^xsd:string ;
+    schema:name "Punto de consulta agrupado"^^xsd:string ;
+    schema:geo <point/grid_42.05000_12.45000/geo> ;
+    ex:pointKind "query_grid"^^xsd:string ;
+    ex:sourceFile "forecast_006.json"^^xsd:string ;
+    ex:modelLatitude "42.066547"^^xsd:decimal ;
+    ex:modelLongitude "12.44855"^^xsd:decimal ;
+    ex:retrievedAt "2026-11-17T23:59:43+00:00"^^xsd:dateTime ;
+    prov:wasDerivedFrom <dataset/20261117T235923500587Z/weather_current> ;
+    ex:modelElevationM "112.0"^^xsd:decimal .
+
+<point/grid_42.05000_12.50000/geo>
+    rdf:type schema:GeoCoordinates ;
+    schema:latitude "42.05"^^xsd:decimal ;
+    schema:longitude "12.5"^^xsd:decimal .
+
+<point/grid_42.05000_12.50000>
+    rdf:type ex:WeatherPoint ;
+    rdf:type schema:Place ;
+    rdf:type sosa:FeatureOfInterest ;
+    schema:identifier "grid_42.05000_12.50000"^^xsd:string ;
+    schema:name "Punto de consulta agrupado"^^xsd:string ;
+    schema:geo <point/grid_42.05000_12.50000/geo> ;
+    ex:pointKind "query_grid"^^xsd:string ;
+    ex:sourceFile "forecast_006.json"^^xsd:string ;
+    ex:modelLatitude "42.0837"^^xsd:decimal ;
+    ex:modelLongitude "12.517052"^^xsd:decimal ;
+    ex:retrievedAt "2026-11-17T23:59:43+00:00"^^xsd:dateTime ;
+    prov:wasDerivedFrom <dataset/20261117T235923500587Z/weather_current> ;
+    ex:modelElevationM "106.0"^^xsd:decimal .
+
+<point/grid_42.05000_12.55000/geo>
+    rdf:type schema:GeoCoordinates ;
+    schema:latitude "42.05"^^xsd:decimal ;
+    schema:longitude "12.55"^^xsd:decimal .
+
+<point/grid_42.05000_12.55000>
+    rdf:type ex:WeatherPoint ;
+    rdf:type schema:Place ;
+    rdf:type sosa:FeatureOfInterest ;
+    schema:identifier "grid_42.05000_12.55000"^^xsd:string ;
+    schema:name "Punto de consulta agrupado"^^xsd:string ;
+    schema:geo <point/grid_42.05000_12.55000/geo> ;
+    ex:pointKind "query_grid"^^xsd:string ;
+    ex:sourceFile "forecast_006.json"^^xsd:string ;
+    ex:modelLatitude "42.055107"^^xsd:decimal ;
+    ex:modelLongitude "12.56603"^^xsd:decimal ;
+    ex:retrievedAt "2026-11-17T23:59:43+00:00"^^xsd:dateTime ;
+    prov:wasDerivedFrom <dataset/20261117T235923500587Z/weather_current> ;
+    ex:modelElevationM "18.0"^^xsd:decimal .
+
+<point/grid_42.10000_12.30000/geo>
+    rdf:type schema:GeoCoordinates ;
+    schema:latitude "42.1"^^xsd:decimal ;
+    schema:longitude "12.3"^^xsd:decimal .
+
+<point/grid_42.10000_12.30000>
+    rdf:type ex:WeatherPoint ;
+    rdf:type schema:Place ;
+    rdf:type sosa:FeatureOfInterest ;
+    schema:identifier "grid_42.10000_12.30000"^^xsd:string ;
+    schema:name "Punto de consulta agrupado"^^xsd:string ;
+    schema:geo <point/grid_42.10000_12.30000/geo> ;
+    ex:pointKind "query_grid"^^xsd:string ;
+    ex:sourceFile "forecast_006.json"^^xsd:string ;
+    ex:modelLatitude "42.10639"^^xsd:decimal ;
+    ex:modelLongitude "12.281823"^^xsd:decimal ;
+    ex:retrievedAt "2026-11-17T23:59:43+00:00"^^xsd:dateTime ;
+    prov:wasDerivedFrom <dataset/20261117T235923500587Z/weather_current> ;
+    ex:modelElevationM "205.0"^^xsd:decimal .
+
+<point/grid_42.10000_12.35000/geo>
+    rdf:type schema:GeoCoordinates ;
+    schema:latitude "42.1"^^xsd:decimal ;
+    schema:longitude "12.35"^^xsd:decimal .
+
+<point/grid_42.10000_12.35000>
+    rdf:type ex:WeatherPoint ;
+    rdf:type schema:Place ;
+    rdf:type sosa:FeatureOfInterest ;
+    schema:identifier "grid_42.10000_12.35000"^^xsd:string ;
+    schema:name "Punto de consulta agrupado"^^xsd:string ;
+    schema:geo <point/grid_42.10000_12.35000/geo> ;
+    ex:pointKind "query_grid"^^xsd:string ;
+    ex:sourceFile "forecast_006.json"^^xsd:string ;
+    ex:modelLatitude "42.077873"^^xsd:decimal ;
+    ex:modelLongitude "12.331025"^^xsd:decimal ;
+    ex:retrievedAt "2026-11-17T23:59:43+00:00"^^xsd:dateTime ;
+    prov:wasDerivedFrom <dataset/20261117T235923500587Z/weather_current> ;
+    ex:modelElevationM "266.0"^^xsd:decimal .
+
+<point/grid_42.10000_12.40000/geo>
+    rdf:type schema:GeoCoordinates ;
+    schema:latitude "42.1"^^xsd:decimal ;
+    schema:longitude "12.4"^^xsd:decimal .
+
+<point/grid_42.10000_12.40000>
+    rdf:type ex:WeatherPoint ;
+    rdf:type schema:Place ;
+    rdf:type sosa:FeatureOfInterest ;
+    schema:identifier "grid_42.10000_12.40000"^^xsd:string ;
+    schema:name "Punto de consulta agrupado"^^xsd:string ;
+    schema:geo <point/grid_42.10000_12.40000/geo> ;
+    ex:pointKind "query_grid"^^xsd:string ;
+    ex:sourceFile "forecast_007.json"^^xsd:string ;
+    ex:modelLatitude "42.0951"^^xsd:decimal ;
+    ex:modelLongitude "12.399461"^^xsd:decimal ;
+    ex:retrievedAt "2026-11-17T23:59:44+00:00"^^xsd:dateTime ;
+    prov:wasDerivedFrom <dataset/20261117T235923500587Z/weather_current> ;
+    ex:modelElevationM "252.0"^^xsd:decimal .
+
+<point/vaticano/geo>
+    rdf:type schema:GeoCoordinates ;
+    schema:latitude "41.9022"^^xsd:decimal ;
+    schema:longitude "12.4573"^^xsd:decimal .
+
+<point/vaticano>
+    rdf:type ex:WeatherPoint ;
+    rdf:type schema:Place ;
+    rdf:type sosa:FeatureOfInterest ;
+    schema:identifier "vaticano"^^xsd:string ;
+    schema:name "Plaza de San Pedro (referencia Vaticano)"^^xsd:string ;
+    schema:geo <point/vaticano/geo> ;
+    ex:pointKind "reference"^^xsd:string ;
+    ex:sourceFile "forecast_007.json"^^xsd:string ;
+    ex:modelLatitude "41.923637"^^xsd:decimal ;
+    ex:modelLongitude "12.477454"^^xsd:decimal ;
+    ex:retrievedAt "2026-11-17T23:59:44+00:00"^^xsd:dateTime ;
+    prov:wasDerivedFrom <dataset/20261117T235923500587Z/weather_current> ;
+    ex:modelElevationM "22.0"^^xsd:decimal .
+

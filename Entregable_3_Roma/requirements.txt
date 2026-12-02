@@ -1,0 +1,4 @@
+# Python 3.11 o 3.12
+rdflib==7.1.4
+requests==2.32.5
+
